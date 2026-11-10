@@ -1,0 +1,19 @@
+{
+  "name": "runlight",
+  "version": "0.1.0",
+  "description": "Install Runlight and turn its MCP data into decisions: digests, spike investigations, content audits, conversion diagnosis, AI visibility, campaign and client reports, 404 fixes, anomaly alerts, portfolio roll-ups, short links, and goal setup.",
+  "author": {
+    "name": "Jon C. Phillips",
+    "url": "https://joncphillips.com"
+  },
+  "homepage": "https://runlight.sh",
+  "repository": "https://github.com/runlightsh/skills",
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "runlight",
+    "mcp",
+    "privacy",
+    "web-analytics"
+  ]
+}

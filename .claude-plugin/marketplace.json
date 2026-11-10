@@ -1,0 +1,22 @@
+{
+  "name": "runlight",
+  "owner": {
+    "name": "Runlight",
+    "url": "https://runlight.sh"
+  },
+  "metadata": {
+    "description": "Agent skills for web analytics. Built for Runlight, useful anywhere."
+  },
+  "plugins": [
+    {
+      "name": "runlight",
+      "source": "./plugins/runlight",
+      "description": "Install Runlight and turn its MCP data into decisions: digests, spike investigations, content audits, conversion diagnosis, AI visibility, campaign and client reports, 404 fixes, anomaly alerts, portfolio roll-ups, short links, and goal setup."
+    },
+    {
+      "name": "analytics",
+      "source": "./plugins/analytics",
+      "description": "Tool-agnostic analytics skills for dev, marketing, product, and creator teams: audits, tracking plans, release impact, privacy, migrations, UTMs, channels, landing pages, metrics, A/B tests, launches, newsletters, media kits, revenue attribution, and bot forensics."
+    }
+  ]
+}

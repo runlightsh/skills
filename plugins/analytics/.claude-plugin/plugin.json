@@ -1,0 +1,21 @@
+{
+  "name": "analytics",
+  "version": "0.1.0",
+  "description": "Tool-agnostic analytics skills for dev, marketing, product, and creator teams: audits, tracking plans, release impact, privacy, migrations, UTMs, channels, landing pages, metrics, A/B tests, launches, newsletters, media kits, revenue attribution, and bot forensics.",
+  "author": {
+    "name": "Jon C. Phillips",
+    "url": "https://joncphillips.com"
+  },
+  "homepage": "https://runlight.sh",
+  "repository": "https://github.com/runlightsh/skills",
+  "license": "MIT",
+  "keywords": [
+    "analytics",
+    "tracking-plan",
+    "utm",
+    "ab-testing",
+    "privacy",
+    "marketing",
+    "growth"
+  ]
+}
