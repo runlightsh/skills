@@ -1,6 +1,6 @@
 ---
 name: ab-test
-description: Design, size, instrument, and read out A/B tests on conversion rates — hypothesis, sample size and duration, variant assignment, tracking, and a statistically honest verdict. Use for "should I A/B test this", "how long should my test run", "how many visitors do I need", "is this result significant", "set up an experiment", or "read out my A/B test", for marketing, product, and dev teams.
+description: Design, size, instrument, and read out A/B tests on conversion rates, covering the hypothesis, sample size and duration, variant assignment, tracking, and a statistically honest verdict. Use for "should I A/B test this", "how long should my test run", "how many visitors do I need", "is this result significant", "set up an experiment", or "read out my A/B test", for marketing, product, and dev teams.
 ---
 
 # A/B test
@@ -11,7 +11,7 @@ Most small-site tests are underpowered and get called early. This skill prevents
 Ask before designing:
 - **Volume:** run `size` (below). If it needs more than ~8 weeks, don't test this change at this metric. Test a bigger change, a higher-traffic step (click-through instead of purchase), or just ship it and monitor with `release-impact`.
 - **Reversibility:** a cheap, reversible, obviously-better fix (broken button, typo, missing CTA on mobile) doesn't need a test.
-- **One clear metric:** a primary metric chosen *before* the test, plus 1–2 guardrails.
+- **One clear metric:** a primary metric chosen *before* the test, plus 1-2 guardrails.
 
 ## 2. Hypothesis
 "Changing **X** for **audience Y** will increase **metric Z** by at least **N%** because **reason**." Write it down; it sets the MDE and stops post-hoc storytelling.
@@ -22,7 +22,7 @@ Ask before designing:
 python scripts/ab_test.py size --baseline 0.04 --mde 0.20 --daily-visitors 600
 ```
 - `--baseline`: current rate of the primary metric for the tested audience (pull it from analytics for the last 4 weeks).
-- `--mde`: smallest *relative* lift worth detecting. Be realistic: 10–30% for meaningful page changes; under 10% needs big traffic.
+- `--mde`: smallest *relative* lift worth detecting. Be realistic: 10-30% for meaningful page changes; under 10% needs big traffic.
 - Run whole weeks (the script rounds up) to cover weekday cycles. Minimum one full week even if the math says less.
 - More than two variants: each extra variant needs the same per-variant sample; correct for multiple comparisons (simplest: divide alpha by the number of comparisons with control, e.g. `--alpha 0.025` for A vs B and A vs C).
 
@@ -32,7 +32,7 @@ python scripts/ab_test.py size --baseline 0.04 --mde 0.20 --daily-visitors 600
 - **Tracking with Runlight** (works the same way in most event-based tools):
   - On exposure: `runlight("Experiment Viewed", { experiment: "pricing-headline", variant: "b" })`
   - On conversion: include the variant: `runlight("Signup", { experiment: "pricing-headline", variant: "b" })`
-  - Read counts with the MCP `get_event_properties` (event `Experiment Viewed`, then `Signup`, key `variant`; each call takes one event, and conversions per variant ÷ exposures per variant gives the rates) for the test dates, or `GET /runlight/api/event-props?event=Signup&key=variant&from=…&to=…`.
+  - Read counts with the MCP `get_event_properties` (event `Experiment Viewed`, then `Signup`, key `variant`; each call takes one event, and conversions per variant ÷ exposures per variant gives the rates) for the test dates, or `GET /runlight/api/event-props?event=Signup&key=variant&from=…&to=…` with a read token (`limit` up to 1000).
   - Alternative: give each variant its own URL (`/pricing` vs `/pricing-b`) and use page filters, at the cost of a redirect.
 - QA both variants on desktop and mobile before starting; confirm events fire per variant.
 

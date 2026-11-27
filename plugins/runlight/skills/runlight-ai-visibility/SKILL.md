@@ -1,14 +1,14 @@
 ---
 name: runlight-ai-visibility
-description: Report how AI assistants interact with a site using Runlight — which AI agents fetch which pages, which AI answers send real visitors, and what that traffic does. Use for "AI traffic", "is ChatGPT/Claude/Perplexity sending me visitors", "which pages do AI bots crawl", "AI visibility", "LLM SEO / GEO / AEO", or "should I block AI crawlers", when the Runlight MCP is connected.
+description: Report how AI assistants interact with a site using Runlight, covering which AI agents fetch which pages, which AI answers send real visitors, and what that traffic does. Use for "AI traffic", "is ChatGPT/Claude/Perplexity sending me visitors", "which pages do AI bots crawl", "AI visibility", "LLM SEO / GEO / AEO", or "should I block AI crawlers", when the Runlight MCP is connected.
 ---
 
 # AI visibility
 
 AI shows up in two separate ways. Keep them separate in every sentence you write:
 
-1. **AI agents** — software fetching pages: live fetchers acting for a person right now (ChatGPT-User, Claude-User, Perplexity-User, MistralAI-User, Meta's fetcher) and crawlers gathering ahead of time (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Amazonbot, CCBot…). These are **never** in visitor numbers.
-2. **AI referrals** — real people who clicked a link in an AI answer (ChatGPT, Claude, Perplexity, Gemini, Copilot, Meta AI, Grok, DeepSeek, Mistral, You.com, Phind). These **are** visitors, in the `AI` channel.
+1. **AI agents**: software fetching pages: live fetchers acting for a person right now (ChatGPT-User, Claude-User, Perplexity-User, MistralAI-User, Meta's fetcher) and crawlers gathering ahead of time (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Amazonbot, CCBot…). These are **never** in visitor numbers.
+2. **AI referrals**: real people who clicked a link in an AI answer (ChatGPT, Claude, Perplexity, Gemini, Copilot, Meta AI, Grok, DeepSeek, Mistral, You.com, Phind). These **are** visitors, in the `AI` channel.
 
 Read `references/runlight-mcp.md` and `references/analysis-rules.md` first.
 
@@ -23,7 +23,7 @@ The tracking script alone can't see agents, because most agents don't run JavaSc
 - `get_breakdown` → `ai_page` → which pages agents fetch most, all agents combined. The MCP can't split pages by agent; if the user needs that, point them to the AI agents box in the dashboard, which shows the pages each agent read.
 
 ## 2. Referrals (who sends people)
-- `get_stats` filtered `channel:is:AI`, with comparison → visitors, visits, bounce (0–1), duration (ms).
+- `get_stats` filtered `channel:is:AI`, with comparison → visitors, visits, bounce (0-1), duration (ms).
 - `get_breakdown` → `source` filtered `channel:is:AI` → which assistants.
 - `get_breakdown` → `entry` filtered `channel:is:AI` → which pages AI answers link to.
 - `list_goals` filtered `channel:is:AI` → do these visitors convert? Compare their rate with Organic Search (`channel:is:Organic Search`).
@@ -31,8 +31,8 @@ The tracking script alone can't see agents, because most agents don't run JavaSc
 
 ## 3. Connect the two
 The interesting insight lives in the overlap:
-- **Fetched and cited:** pages with live-fetcher hits *and* AI referrals — your AI-visible content. Protect and update it.
-- **Fetched, not clicked:** many live fetches, few referrals — the AI reads it but answers without sending the click (common for facts, definitions, prices). Consider adding something the answer can't fully replace (a tool, a calculator, a template, original data).
+- **Fetched and cited:** pages with live-fetcher hits *and* AI referrals: your AI-visible content. Protect and update it.
+- **Fetched, not clicked:** many live fetches, few referrals: the AI reads it but answers without sending the click (common for facts, definitions, prices). Consider adding something the answer can't fully replace (a tool, a calculator, a template, original data).
 - **Crawled, never fetched live:** indexed but not used in answers yet.
 - **Referrals with no agent data:** usually means agent observation isn't installed.
 

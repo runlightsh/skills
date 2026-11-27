@@ -1,6 +1,6 @@
 ---
 name: release-impact
-description: Measure whether a deploy, redesign, pricing change, migration, or feature launch moved traffic, engagement, or conversions — and rule out tracking breakage first. Use for "did the redesign hurt conversions", "impact of the release", "before/after the launch", "traffic dropped after we deployed", "did the new pricing page work", or post-launch reviews for dev and product teams.
+description: Measure whether a deploy, redesign, pricing change, migration, or feature launch moved traffic, engagement, or conversions, and rule out tracking breakage first. Use for "did the redesign hurt conversions", "impact of the release", "before/after the launch", "traffic dropped after we deployed", "did the new pricing page work", or post-launch reviews for dev and product teams.
 ---
 
 # Release impact
@@ -31,19 +31,19 @@ A step change that appears **across every channel at the exact deploy minute** i
 Apply the noise thresholds:
 | Base volume per window | Call it a change at |
 |---|---|
-| < 50 | don't — report raw counts |
-| 50–500 | ≥ 30% and ≥ 25 absolute |
-| 500–5,000 | ≥ 15% and ≥ 75 absolute |
+| < 50 | don't; report raw counts |
+| 50-500 | ≥ 30% and ≥ 25 absolute |
+| 500-5,000 | ≥ 15% and ≥ 75 absolute |
 | > 5,000 | ≥ 8% and ≥ 250 absolute |
 
 For conversion rates, compute a two-proportion z-test if both windows have ≥ 30 conversions (the `ab-test` skill's script does this: `python scripts/ab_test.py readout --a-visitors … --a-conversions … --b-visitors … --b-conversions …`). Treat it as a rough guide; before/after isn't randomized.
 
 ## 4. Verdict
 One of:
-- **Moved it** — beyond noise and drift, on affected pages, with a plausible mechanism.
-- **No detectable effect** — say what effect size you *could* have detected at this volume.
-- **Made it worse** — with the specific page/segment, and a suggested rollback or fix.
-- **Can't tell** — confounders or tracking changes; say what would settle it (an A/B test, more time, fixing an event).
+- **Moved it**: beyond noise and drift, on affected pages, with a plausible mechanism.
+- **No detectable effect**: say what effect size you *could* have detected at this volume.
+- **Made it worse**: with the specific page/segment, and a suggested rollback or fix.
+- **Can't tell**: confounders or tracking changes; say what would settle it (an A/B test, more time, fixing an event).
 
 ## Output
 

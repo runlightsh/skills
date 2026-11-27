@@ -1,6 +1,6 @@
 ---
 name: revenue-attribution
-description: Connect payments (Stripe, Lemon Squeezy, Paddle, Gumroad, Shopify) with website analytics to show which channels, sources, campaigns, and landing pages bring paying customers and revenue — not just visits and signups — without invasive tracking. Use for "which channels make money", "revenue by source", "where do paying customers come from", "is SEO/the newsletter/ads paying off", "CAC by channel", or "track revenue in analytics".
+description: Connect payments (Stripe, Lemon Squeezy, Paddle, Gumroad, Shopify) with website analytics to show which channels, sources, campaigns, and landing pages bring paying customers and revenue (not just visits and signups) without invasive tracking. Use for "which channels make money", "revenue by source", "where do paying customers come from", "is SEO/the newsletter/ads paying off", "CAC by channel", or "track revenue in analytics".
 ---
 
 # Revenue attribution

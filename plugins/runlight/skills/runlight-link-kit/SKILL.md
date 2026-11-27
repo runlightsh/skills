@@ -17,7 +17,7 @@ Apply one convention (match the team's if they have one; otherwise):
 - `utm_source` = the publication or platform (`newsletter-name`, `x`, `linkedin`)
 - `utm_medium` = `email` / `social` / `sponsorship` / `referral`
 - `utm_campaign` = the issue or launch slug (`issue-42`, `2026-11-runlight-launch`), identical for every link in the draft
-- `utm_content` = the placement, derived from position or anchor text: `hero`, `cta-button`, `sponsor-1`, `footer`, `ps`. Make each unique within the draft so `campaign-report` can tell links apart.
+- `utm_content` = the placement, derived from position or anchor text: `hero`, `cta-button`, `sponsor-1`, `footer`, `ps`. Make each unique within the draft so `runlight-campaign-report` can tell links apart.
 
 Only tag links pointing at your own sites (UTMs on someone else's site are their data, not yours). External links get short links for click counts, without UTMs, unless the user says otherwise. If the `utm-builder` skill is installed, its script (`scripts/utm.py build-csv`) can do the tagging and linting.
 
@@ -44,4 +44,4 @@ Replace each original URL with its short link (or tagged URL) in place, preservi
 - The updated draft.
 - A table: placement → anchor text → destination → short link.
 - Any links skipped and why.
-- Reminder: run `runlight-campaign-report` 2–3 days after sending.
+- Reminder: run `runlight-campaign-report` 2-3 days after sending.

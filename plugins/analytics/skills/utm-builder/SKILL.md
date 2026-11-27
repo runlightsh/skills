@@ -1,6 +1,6 @@
 ---
 name: utm-builder
-description: Build consistent UTM-tagged links and lint existing ones so campaign attribution stays clean — naming conventions for utm_source, utm_medium, utm_campaign, utm_content, utm_term, bulk link generation, and finding messy or duplicate values. Use for "create UTM links", "tag my newsletter links", "UTM naming convention", "clean up our UTMs", "why is my campaign split", or preparing links for a launch, newsletter, sponsorship, or ad campaign.
+description: Build consistent UTM-tagged links and lint existing ones so campaign attribution stays clean, with naming conventions for utm_source, utm_medium, utm_campaign, utm_content, and utm_term, bulk link generation, and finding messy or duplicate values. Use for "create UTM links", "tag my newsletter links", "UTM naming convention", "clean up our UTMs", "why is my campaign split", or preparing links for a launch, newsletter, sponsorship, or ad campaign.
 ---
 
 # UTM builder
@@ -50,4 +50,4 @@ It flags: uppercase/spaces/underscores, mediums not on the allowed list, values 
 With an analytics MCP connected (e.g. Runlight `get_breakdown` for `utm_source`, `utm_medium`, `utm_campaign` over `12mo`), pull the real values first and lint those; report how much traffic is split across colliding names.
 
 ## Output
-The tagged links (a table or CSV), lint findings grouped by severity, and — for clean-ups — a mapping of messy value → canonical value the team can use going forward.
+The tagged links (a table or CSV), lint findings grouped by severity, and, for clean-ups, a mapping of messy value → canonical value the team can use going forward.

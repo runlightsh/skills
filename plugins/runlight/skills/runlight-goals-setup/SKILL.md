@@ -8,7 +8,7 @@ description: Decide what a site should count as conversions, instrument the even
 Three parts: decide → instrument → configure. Read `references/runlight-mcp.md` first.
 
 ## 1. Decide (keep it small)
-Look at the site (codebase, routes, or URL) and propose **3–5 goals**, no more. Good goals are outcomes, not clicks:
+Look at the site (codebase, routes, or URL) and propose **3-5 goals**, no more. Good goals are outcomes, not clicks:
 
 | Site type | Typical goals |
 |---|---|
@@ -47,7 +47,7 @@ MCP is read-only, so creating goals needs one of:
 - **The dashboard** (simplest): Settings → Goals / Funnels. Give the user exact values to paste: name, kind (event/page/click), match, value (none / fixed amount + currency / amount from property, default `revenue`). The dashboard's AI assistant (robot button) can also draft them for a one-click confirm.
 - **The HTTP API**: with `RUNLIGHT_TOKEN` or a site-scoped `manage` token, `?site=<id>`, `content-type: application/json`. Ask before running any write with the user's token.
   - Goal: `POST /runlight/api/goals` with `{ "name": "Signup", "kind": "event", "match": "Signup" }`. Page goal: `"kind": "page", "match": "/thanks*"`. Click goal: `"kind": "click", "clickBy": "selector" | "link", "match": "#signup"`. Value: `"valueMode": "fixed", "value": 2, "currency": "USD"` or `"valueMode": "prop", "valueProp": "revenue"` (event goals only). Names are unique per site, up to 80 characters.
-  - Funnel: `POST /runlight/api/funnels` with `{ "name", "steps": [{ "kind": "page" | "event", "match": "..." }] }`, 2–8 steps.
+  - Funnel: `POST /runlight/api/funnels` with `{ "name", "steps": [{ "kind": "page" | "event", "match": "..." }] }`, 2-8 steps.
   - Existing setup: `GET /runlight/api/goals?definitions=1`, `GET /runlight/api/funnels?definitions=1`.
 
 Suggest one funnel for the main path, e.g. `/` → `/pricing` → event `Signup`.

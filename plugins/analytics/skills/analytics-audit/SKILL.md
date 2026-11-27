@@ -1,6 +1,6 @@
 ---
 name: analytics-audit
-description: Audit a codebase's analytics instrumentation for broken, duplicated, missing, leaky, or privacy-risky tracking — any provider (GA4, GTM, Plausible, Fathom, Umami, PostHog, Mixpanel, Segment, Runlight, pixels). Use for "audit our analytics", "is our tracking working", "why are numbers doubled/missing", "clean up tracking scripts", "what are we tracking", or before a redesign or migration.
+description: Audit a codebase's analytics instrumentation for broken, duplicated, missing, leaky, or privacy-risky tracking from any provider (GA4, GTM, Plausible, Fathom, Umami, PostHog, Mixpanel, Segment, Runlight, pixels). Use for "audit our analytics", "is our tracking working", "why are numbers doubled/missing", "clean up tracking scripts", "what are we tracking", or before a redesign or migration.
 ---
 
 # Analytics audit
@@ -26,7 +26,7 @@ Write the inventory as a table: provider, where loaded, which pages, events sent
 | **Missing SPA pageviews** | Client-side routing with a script that only fires on full loads. |
 | **Coverage gaps** | Script absent from some layouts (auth pages, checkout, error pages, emails' landing pages, subdomains, docs site). |
 | **Events on intent, not outcome** | "Purchase"/"Signup" fired on button click before the request succeeds. |
-| **Dead events** | Event names in code that no dashboard, goal, or report uses — or goals that reference events no longer sent. |
+| **Dead events** | Event names in code that no dashboard, goal, or report uses, or goals that reference events no longer sent. |
 | **Naming drift** | `sign_up`, `Signup`, `signup_completed` for one action. |
 | **PII leaks** | Emails, names, user IDs, tokens, or search queries in event properties, page titles, or URLs (`?email=`, `/users/123/`, reset tokens). Check query strings forwarded verbatim. |
 | **Environment leaks** | Dev/staging/preview traffic sent to production properties. |
@@ -35,7 +35,7 @@ Write the inventory as a table: provider, where loaded, which pages, events sent
 | **Consent mismatch** | Cookie-setting tools loading before consent; or a banner nagging for tools that don't need consent. |
 | **Dead IDs** | Universal Analytics `UA-` IDs (sunset), removed properties, old pixels. |
 
-If you can run the site, open it and watch network requests on 3–4 key pages (home, a content page, signup/checkout, a 404) to confirm what actually fires vs. what the code suggests.
+If you can run the site, open it and watch network requests on 3-4 key pages (home, a content page, signup/checkout, a 404) to confirm what actually fires vs. what the code suggests.
 
 ## 3. Cross-check with data (optional)
 If an analytics MCP or export is available, compare: pages in the sitemap vs. pages with traffic (coverage), event names in code vs. events received (dead or rogue events), and hostnames receiving traffic (staging leaks). With Runlight, use `get_breakdown` for `hostname`, `page`, and `event`.
@@ -50,7 +50,7 @@ If an analytics MCP or export is available, compare: pages in the sitemap vs. pa
 
 **Findings**
 🔴 Critical (wrong numbers or privacy risk)
-- <finding> — <file:line> — <fix>
+- <finding> · <file:line> · <fix>
 🟡 Should fix
 - …
 🟢 Nice to have

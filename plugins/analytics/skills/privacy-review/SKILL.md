@@ -1,6 +1,6 @@
 ---
 name: privacy-review
-description: Review a site's analytics and tracking setup for privacy risk and consent requirements under GDPR/ePrivacy, UK GDPR, Quebec Law 25, PIPEDA, CCPA/CPRA and similar laws — cookies, identifiers, PII in URLs and events, third-party transfers, consent banners, and privacy policy accuracy. Use for "do I need a cookie banner", "is our analytics GDPR compliant", "privacy audit", "what does our tracking collect", or before launching in the EU, UK, Quebec, or California.
+description: Review a site's analytics and tracking setup for privacy risk and consent requirements under GDPR/ePrivacy, UK GDPR, Quebec Law 25, PIPEDA, CCPA/CPRA and similar laws, covering cookies, identifiers, PII in URLs and events, third-party transfers, consent banners, and privacy policy accuracy. Use for "do I need a cookie banner", "is our analytics GDPR compliant", "privacy audit", "what does our tracking collect", or before launching in the EU, UK, Quebec, or California.
 ---
 
 # Privacy review
@@ -21,7 +21,7 @@ From the codebase and, if possible, a live page load with network inspection:
 | Class | Examples | Typical implication |
 |---|---|---|
 | **Strictly necessary** | session cookies, CSRF, load balancing | No consent needed anywhere. |
-| **Cookieless, no personal data stored** | Runlight, Plausible, Fathom, Umami (default configs), server logs with truncated IPs | Often usable without a consent banner in many jurisdictions; still disclose in the privacy policy. Verify the specific configuration and local guidance — some EU regulators read ePrivacy strictly for *any* device access. |
+| **Cookieless, no personal data stored** | Runlight, Plausible, Fathom, Umami (default configs), server logs with truncated IPs | Often usable without a consent banner in many jurisdictions; still disclose in the privacy policy. Verify the specific configuration and local guidance; some EU regulators read ePrivacy strictly for *any* device access. |
 | **Cookies/identifiers for analytics** | GA4, Mixpanel, PostHog (default), Amplitude | Usually requires prior opt-in consent in the EU/UK/Quebec; opt-out notice in many US states. |
 | **Advertising/cross-site** | Meta, TikTok, LinkedIn, Google Ads pixels | Opt-in consent in EU/UK/Quebec; "sale/sharing" opt-out under CCPA/CPRA; strongest scrutiny. |
 | **Session replay** | Hotjar, Clarity, FullStory | Consent + input masking. |
@@ -31,7 +31,7 @@ From the codebase and, if possible, a live page load with network inspection:
 - Consent banner that has no real "reject" or makes rejecting harder than accepting (EU/UK regulators target this).
 - "Reject" not actually stopping the tools.
 - PII leaking into analytics through URLs (`/reset?token=`, `?email=`, `/users/jane@x.com/`), fragments, page titles, or event properties. Tools differ: Runlight drops query strings except UTM tags but stores paths, titles, and event properties as sent (and fragments with `data-hash`); GA4 keeps full URLs. Recommend scrubbing with Runlight's `data-before-send` hook, GA4 redaction, or server-side stripping.
-- Privacy policy missing tools, purposes, retention, or transfer info — or describing tools that are no longer used.
+- Privacy policy missing tools, purposes, retention, or transfer info, or describing tools that are no longer used.
 - Retention set longer than needed. (Runlight: `retentionMonths`; GA4: data retention setting.)
 - Do Not Track / Global Privacy Control not honoured where required (GPC is a valid opt-out signal under CCPA/CPRA and some other US state laws).
 - Quebec Law 25: privacy-by-default for identifying/profiling technologies; a person responsible for personal information named; privacy impact assessment for transfers outside Quebec.
@@ -42,13 +42,13 @@ Prefer removing data collection over adding banners. Typical wins: drop unused p
 ## Output
 
 ```
-**Privacy review · <site>**  (Not legal advice — a fact base for you or your counsel.)
+**Privacy review · <site>**  (Not legal advice: a fact base for you or your counsel.)
 
 **What's collected**
 | Tool | Operator | Cookies/IDs | Personal data | Sent to | Consent-gated? |
 
 **Risks**
-🔴 <e.g. Meta Pixel fires before consent on all pages — file:line>
+🔴 <e.g. Meta Pixel fires before consent on all pages · file:line>
 🟡 …
 🟢 …
 

@@ -13,7 +13,7 @@ Analytics tools give your AI the numbers. These skills give it judgement: which 
 | Skill | What it does |
 |---|---|
 | `runlight-install` | Detects your stack, installs Runlight, and verifies a real pageview lands. |
-| `runlight-goals-setup` | Picks 3–5 goals worth counting, instruments them, and configures goals and funnels. |
+| `runlight-goals-setup` | Picks 3-5 goals worth counting, instruments them, and configures goals and funnels. |
 | `runlight-weekly-digest` | A short report covering what changed, why, and what to do next. |
 | `runlight-spike-detective` | Finds where a spike or drop came from, whether those visitors converted, and whether it stuck. |
 | `runlight-content-audit` | Sorts pages into expand, update, fix the exit, consolidate, or retire. |
@@ -90,10 +90,11 @@ plugins/
   runlight/   .claude-plugin/plugin.json + skills/*/SKILL.md
   analytics/  .claude-plugin/plugin.json + skills/*/SKILL.md (+ scripts/)
 shared/       source of truth for references copied into Runlight skills
-scripts/sync-shared.sh
+scripts/sync-shared.sh, scripts/check.sh
+.github/workflows/check.yml
 ```
 
-To change a shared reference, edit the file in `shared/`, then run `bash scripts/sync-shared.sh`. Running `bash scripts/sync-shared.sh --check` fails if any copy has drifted.
+To change a shared reference, edit the file in `shared/`, then run `bash scripts/sync-shared.sh`. Running `bash scripts/sync-shared.sh --check` fails if any copy has drifted. `bash scripts/check.sh` runs that plus frontmatter, dash, and script checks, and CI runs it with `claude plugin validate .` on every push and pull request.
 
 ## License
 

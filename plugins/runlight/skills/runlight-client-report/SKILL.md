@@ -1,6 +1,6 @@
 ---
 name: runlight-client-report
-description: Write a monthly website performance report an agency or freelancer can send to a non-technical client — plain-English results, wins, what was done, what's next — using Runlight data and an optional share link. Use for "client report", "monthly report for my client", "agency report", "send the client their numbers", "website performance summary for a stakeholder", when the Runlight MCP is connected.
+description: Write a monthly website performance report an agency or freelancer can send to a non-technical client (plain-English results, wins, what was done, and what's next) using Runlight data and an optional share link. Use for "client report", "monthly report for my client", "agency report", "send the client their numbers", "website performance summary for a stakeholder", when the Runlight MCP is connected.
 ---
 
 # Client report
@@ -9,7 +9,7 @@ The client wants three things: **is it working, what did you do, what's next.** 
 
 ## Inputs to gather (ask once, briefly, if missing)
 - Which site and which month (default: last full month, `last_month`, compared with the month before and the same month last year if available).
-- Client name and the 1–3 outcomes they care about (leads, sales, bookings, newsletter signups, store visits).
+- Client name and the 1-3 outcomes they care about (leads, sales, bookings, newsletter signups, store visits).
 - What the agency did that month (launches, content, fixes, campaigns). Check git log or the project tracker if connected; don't invent work.
 - Tone: formal or friendly. Default friendly-professional.
 
@@ -49,7 +49,7 @@ A report the agency can paste into an email or a doc. Offer it as a doc artifact
 - …
 
 ## What's next
-- …(2–3 items, each tied to a result)
+- …(2-3 items, each tied to a result)
 
 <Optional: "See the live numbers any time: <share link>">
 ```

@@ -1,6 +1,6 @@
 ---
 name: runlight-portfolio-rollup
-description: Summarise every site in a Runlight install (or several installs) in one view — which sites are growing, flat, or dying, where conversions and revenue come from, and where to spend the next hour. Use for "how are all my sites doing", "portfolio overview", "which of my projects is growing", "compare my sites", "monthly portfolio review", for indie hackers, agencies, and anyone running multiple sites, when the Runlight MCP is connected.
+description: Summarise every site in a Runlight install (or several installs) in one view, showing which sites are growing, flat, or dying, where conversions and revenue come from, and where to spend the next hour. Use for "how are all my sites doing", "portfolio overview", "which of my projects is growing", "compare my sites", "monthly portfolio review", for indie hackers, agencies, and anyone running multiple sites, when the Runlight MCP is connected.
 ---
 
 # Portfolio roll-up
@@ -31,7 +31,7 @@ Keep calls bounded: for more than ~15 sites, do the stats and goals pass for all
 Also flag **concentration risk**: a site getting > 60% of visitors from one source.
 
 ## Where to spend the next hour
-Pick 1–3 recommendations across the portfolio, not per site. Typical patterns:
+Pick 1-3 recommendations across the portfolio, not per site. Typical patterns:
 - The growing site with the weakest conversion rate → the biggest upside from a conversion fix.
 - The declining site with the most revenue at stake → investigate first.
 - A dormant site with backlinks or steady organic traffic → maybe worth a small refresh, or worth selling. Say "worth considering", not "do it".

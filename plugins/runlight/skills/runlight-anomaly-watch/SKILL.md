@@ -1,6 +1,6 @@
 ---
 name: runlight-anomaly-watch
-description: Run a quiet daily health check on Runlight data that stays silent when things are normal and alerts only when something breaks — tracking died, traffic or conversions fell off a cliff, a 404 surge, a suspicious referrer, an unusual spike. Use for "alert me if something's wrong with my analytics", "monitor my site traffic", "daily anomaly check", "set up analytics alerts", or as a scheduled task, when the Runlight MCP is connected.
+description: Run a quiet daily health check on Runlight data that stays silent when things are normal and alerts only when something breaks (tracking died, traffic or conversions fell off a cliff, a 404 surge, a suspicious referrer, or an unusual spike). Use for "alert me if something's wrong with my analytics", "monitor my site traffic", "daily anomaly check", "set up analytics alerts", or as a scheduled task, when the Runlight MCP is connected.
 ---
 
 # Anomaly watch
@@ -9,7 +9,9 @@ A watchdog, not a report. **No anomaly = one line, or nothing.** Runlight itself
 
 ## Checks (run in this order; stop early on a P1)
 
-Compare **yesterday** (site timezone, from `list_sites`) with the **same weekday over the previous 4 weeks** (median). Weekday-matching avoids false alarms every Monday. `get_stats`, `get_timeseries`, and `list_goals` take a custom comparison; everything else (`get_breakdown`, `get_event_properties`) needs one call per day you compare, using `from`/`to`.
+Compare **yesterday** (site timezone, from `list_sites`) with the **same weekday over the previous 4 weeks** (median). Weekday-matching avoids false alarms every Monday. A comparison input gives one range, not a median, so build the baseline yourself:
+- **Site totals:** one `get_timeseries` call, `interval: day`, `from` 29 days ago `to` yesterday, `compare: off`. Take yesterday's point and the median of the four same-weekday points before it.
+- **Goals, breakdowns, and 404s** (`list_goals`, `get_breakdown`, `get_event_properties`): one call for yesterday plus one per baseline day (`from` = `to` = that date), then take the median per goal or row. If that's too many calls, use one call over the four baseline days and divide by 4, and say it's a mean, not a median.
 
 | # | Check | How | Fires when |
 |---|---|---|---|

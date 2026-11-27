@@ -1,6 +1,6 @@
 ---
 name: runlight-weekly-digest
-description: Write a short, opinionated traffic report from Runlight data — what changed, why it probably changed, and what to do next. Use for "how did the site do this week/month", "weekly report", "give me a traffic summary", "what happened last month", or recurring scheduled reports, when the Runlight MCP is connected.
+description: Write a short, opinionated traffic report from Runlight data, covering what changed, why it probably changed, and what to do next. Use for "how did the site do this week/month", "weekly report", "give me a traffic summary", "what happened last month", or recurring scheduled reports, when the Runlight MCP is connected.
 ---
 
 # Runlight weekly digest
@@ -19,7 +19,7 @@ Read `references/runlight-mcp.md` for tool names, periods, and filters, and `ref
 2. `get_stats` with comparison → the headline six numbers.
 3. `get_timeseries` by day → spot spikes, dips, and weekday shape.
 4. `get_breakdown` for `channel`, then `source`, then `page`, then `entry`. Breakdowns have no comparison input, so run each twice: `from`/`to` for this period and for the previous one, then compute deltas. Keep the top 10.
-5. `list_goals` with comparison → conversions, rate (0–1), revenue per goal, and each goal's id.
+5. `list_goals` with comparison → conversions, rate (0-1), revenue per goal, and each goal's id.
 6. If any goal moved past the threshold: `get_goal` with that `goal_id`, for both windows, to see which channel/source/page drove it.
 7. `get_event_properties` for event `404`, key `path` → broken links worth fixing (offer `runlight-404-fixer`). Skip if there's no `404` event; the not-found page may lack `data-404`.
 8. Optional: `get_breakdown` for `ai_agent` and the `AI` channel → one line on AI traffic if it's non-trivial.
@@ -54,7 +54,7 @@ Keep it to about 200 words unless asked for more. Template:
 - <…up to 4>
 
 **Worth a look**
-- <404s, a page bleeding exits, a source that converts unusually well — only if real>
+- <404s, a page bleeding exits, a source that converts unusually well, only if real>
 
 **Do next**
 1. <Action tied to a finding>

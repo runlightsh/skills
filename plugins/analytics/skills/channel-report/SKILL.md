@@ -1,6 +1,6 @@
 ---
 name: channel-report
-description: Analyse marketing channel performance and mix — organic search, social, email, referral, paid, AI, direct — to show where traffic and conversions really come from, which channels are growing or decaying, and where to spend effort next. Use for "which channels work", "marketing channel report", "where do our customers come from", "should we invest more in SEO/social/newsletter", "monthly marketing report", or attribution questions. Works with Runlight, other analytics MCPs, or CSV exports.
+description: Analyse marketing channel performance and mix (organic search, social, email, referral, paid, AI, and direct) to show where traffic and conversions really come from, which channels are growing or decaying, and where to spend effort next. Use for "which channels work", "marketing channel report", "where do our customers come from", "should we invest more in SEO/social/newsletter", "monthly marketing report", or attribution questions. Works with Runlight, other analytics MCPs, or CSV exports.
 ---
 
 # Channel report
@@ -25,7 +25,7 @@ Period: last 90 days vs. previous 90, plus a 12-month monthly trend if available
 Attribution caveat: most analytics tools (including cookieless ones) attribute a visit to the source of that visit, not a multi-touch journey. Say this once when it matters, e.g. newsletters often assist conversions that land as Direct later.
 
 ## Recommend
-Pick at most three moves, each tied to a finding and sized: double down on the most efficient channel with room to grow, fix the channel with high traffic and low conversion, and cut or deprioritise effort where cost (time or money, if the user shares it) is high and return is low. If the user shares costs, compute cost per visit and per conversion; otherwise, ask for rough time spent per channel — it changes the advice.
+Pick at most three moves, each tied to a finding and sized: double down on the most efficient channel with room to grow, fix the channel with high traffic and low conversion, and cut or deprioritise effort where cost (time or money, if the user shares it) is high and return is low. If the user shares costs, compute cost per visit and per conversion; otherwise, ask for rough time spent per channel, since it changes the advice.
 
 ## Output
 

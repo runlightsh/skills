@@ -1,6 +1,6 @@
 ---
 name: runlight-404-fixer
-description: Turn the broken URLs real visitors hit (Runlight's 404 events) into redirects and link fixes in the codebase — matched to the right destination and written in the project's own redirect format. Use for "fix my 404s", "what broken links are people hitting", "add redirects", "clean up dead URLs after a migration or redesign", when the Runlight MCP is connected and the code is available.
+description: Turn the broken URLs real visitors hit (Runlight's 404 events) into redirects and link fixes in the codebase, matched to the right destination and written in the project's own redirect format. Use for "fix my 404s", "what broken links are people hitting", "add redirects", "clean up dead URLs after a migration or redesign", when the Runlight MCP is connected and the code is available.
 ---
 
 # 404 fixer

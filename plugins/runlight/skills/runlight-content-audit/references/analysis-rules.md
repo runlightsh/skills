@@ -12,8 +12,8 @@ Treat a change as real only when it clears BOTH a relative and an absolute bar:
 | Base volume (per period) | Call it a change when |
 |---|---|
 | < 50 | Don't call trends. Report raw counts only. |
-| 50–500 | ≥ 30% and ≥ 25 absolute |
-| 500–5,000 | ≥ 15% and ≥ 75 absolute |
+| 50-500 | ≥ 30% and ≥ 25 absolute |
+| 500-5,000 | ≥ 15% and ≥ 75 absolute |
 | > 5,000 | ≥ 8% and ≥ 250 absolute |
 
 For conversion rates, flag a change only when the period has at least ~30 conversions on each side. Below that, say "too few conversions to tell."

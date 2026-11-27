@@ -10,7 +10,7 @@ Find the source, measure the quality, report the verdict. Read `references/runli
 ## 1. Locate the event
 - If the user names a date or post, start there. Otherwise run `get_timeseries` for `30d` by day and pick the day(s) that deviate most from the trailing median.
 - Zoom in: `get_timeseries` by **hour** with `from`/`to` spanning the spike day plus one day on each side. Note the start hour, peak hour, and when it returned to baseline (in the site's timezone from `list_sites`).
-- Baseline = the same weekday's average over the previous 3–4 weeks, or the median of the prior 14 days. Excess = spike visits − baseline.
+- Baseline = the same weekday's average over the previous 3-4 weeks, or the median of the prior 14 days. Excess = spike visits − baseline.
 
 ## 2. Find the cause
 Restrict to the spike window (`from`/`to`) and compare with the baseline window. `get_breakdown` has no comparison input, so call it once per window:

@@ -45,7 +45,7 @@ Follow the platform doc exactly. The universal checklist:
 - [ ] Routes mounted under `/runlight` for **every HTTP method**.
 - [ ] `<script defer src="/runlight/s.js"></script>` before `</head>` on every page (the root layout, base template, or theme header).
 - [ ] `RUNLIGHT_TOKEN` and `CRON_SECRET` added to env and `.env.example` with placeholder values. Never commit real values. Generate strong ones with `openssl rand -hex 32` and tell the user to set them in production.
-- [ ] Hourly scheduled `GET /runlight/api/check` with `Authorization: Bearer $CRON_SECRET` (vercel.json cron, system cron, GitHub Action, Cloudflare Cron Trigger — whatever the project already uses). From code on a timer: `await rl.check()`; Rails: `bin/rails runlight:check`. Without it, visits still count, but email reports don't send, retention cleanup doesn't run, and long ranges load slower.
+- [ ] Hourly scheduled `GET /runlight/api/check` with `Authorization: Bearer $CRON_SECRET` (vercel.json cron, system cron, GitHub Action, Cloudflare Cron Trigger, or whatever the project already uses). From code on a timer: `await rl.check()`; Rails: `bin/rails runlight:check`. Without it, visits still count, but email reports don't send, retention cleanup doesn't run, and long ranges load slower.
 - [ ] Local SQLite file path (e.g. `./data/`) gitignored.
 - [ ] Optional, recommended: AI agent observation middleware (`rl.observe(request)` unawaited, or the platform's equivalent) so AI fetchers show up. Check the Next.js version rules in prompt.txt before adding it.
 
@@ -79,4 +79,4 @@ Tell the user, briefly:
 - The dashboard URL: `/runlight/?token=<their RUNLIGHT_TOKEN>`.
 - To exclude their own visits: Settings → General → "Ignore this browser", or visit any page with `?runlight=ignore`.
 - To connect an AI assistant: Settings → MCP & API → create a read token → `claude mcp add --transport http runlight <origin>/runlight/mcp --header "Authorization: Bearer rl_..."`.
-- Suggested next step: define 2–3 goals (offer the `runlight-goals-setup` skill).
+- Suggested next step: define 2-3 goals (offer the `runlight-goals-setup` skill).

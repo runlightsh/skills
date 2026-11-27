@@ -1,6 +1,6 @@
 ---
 name: tracking-plan
-description: Create or update a tracking plan — the single source of truth for which events a product sends, when, with which properties, and why — plus an event naming convention and typed helpers. Use for "tracking plan", "event taxonomy", "what events should we track", "naming convention for analytics events", "instrument this feature", or when adding analytics to a new feature or product.
+description: Create or update a tracking plan (the single source of truth for which events a product sends, when, with which properties, and why), plus an event naming convention and typed helpers. Use for "tracking plan", "event taxonomy", "what events should we track", "naming convention for analytics events", "instrument this feature", or when adding analytics to a new feature or product.
 ---
 
 # Tracking plan
@@ -8,7 +8,7 @@ description: Create or update a tracking plan — the single source of truth for
 A tracking plan is a contract between product, marketing, and engineering. Every event in it answers a question someone actually asks. Everything else is noise you pay for in maintenance.
 
 ## 1. Start from questions, not events
-Ask (or infer from the product) the 5–10 questions the team needs answered, e.g.:
+Ask (or infer from the product) the 5-10 questions the team needs answered, e.g.:
 - How many people sign up per week, and from where?
 - What share of signups activate (do the core thing) within 7 days?
 - Which plan do people buy, and what does it earn?

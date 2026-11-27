@@ -1,6 +1,6 @@
 ---
 name: bot-forensics
-description: Investigate suspicious or fake traffic in analytics — referral spam, scrapers, click fraud, headless browsers, fake AI agents spoofing GPTBot or ClaudeBot, security scanners clicking email links, and probe requests — then quantify it, explain how to exclude or block it, and correct the reports it distorted. Use for "this traffic looks fake", "referral spam", "why is bounce rate 100% from this source", "are these bots", "is this AI crawler real", or "my numbers are inflated".
+description: Investigate suspicious or fake traffic in analytics (referral spam, scrapers, click fraud, headless browsers, fake AI agents spoofing GPTBot or ClaudeBot, security scanners clicking email links, and probe requests), then quantify it, explain how to exclude or block it, and correct the reports it distorted. Use for "this traffic looks fake", "referral spam", "why is bounce rate 100% from this source", "are these bots", "is this AI crawler real", or "my numbers are inflated".
 ---
 
 # Bot forensics

@@ -1,6 +1,6 @@
 ---
 name: runlight-campaign-report
-description: Report how a newsletter send, social post, launch, sponsorship, or ad campaign performed using Runlight UTM tags and short links — clicks, visits, engagement, and conversions per link and per channel. Use for "how did my newsletter do", "which link got the most clicks", "campaign report", "did the sponsorship pay off", "compare my UTM campaigns", when the Runlight MCP is connected.
+description: Report how a newsletter send, social post, launch, sponsorship, or ad campaign performed using Runlight UTM tags and short links, covering clicks, visits, engagement, and conversions per link and per channel. Use for "how did my newsletter do", "which link got the most clicks", "campaign report", "did the sponsorship pay off", "compare my UTM campaigns", when the Runlight MCP is connected.
 ---
 
 # Campaign report
@@ -13,14 +13,14 @@ Ask only if you can't infer it. Otherwise find it:
 - `list_links` → short links and their clicks (no filters or comparison on this tool; use dates).
 - If neither exists, fall back to `source`/`referrer` (e.g. the newsletter platform's domain), and recommend tagging next time.
 
-Period: from the send/launch date to 7 days after (most email and social traffic lands in 48–72 hours). Say so if the window is still open.
+Period: from the send/launch date to 7 days after (most email and social traffic lands in 48-72 hours). Say so if the window is still open.
 
 ## 2. Per-campaign numbers
 For each campaign (`utm_campaign:is:<name>`):
 - `get_stats` → visitors, visits, bounce, duration.
 - `get_breakdown` → `utm_content` (individual links/placements within a send), `utm_source`, `utm_medium`, filtered to the campaign.
 - `get_breakdown` → `entry` → which pages they landed on.
-- `list_goals` (same filter) → conversions, rate (0–1), revenue.
+- `list_goals` (same filter) → conversions, rate (0-1), revenue.
 - `get_timeseries` by hour for the first 72 hours → decay curve; useful for picking send times.
 
 For short links: totals from `list_links`; per-link detail (clicks over time, sources, countries, devices) from `GET /runlight/api/links/:id` with the same read token. Runlight records a click at the redirect, separately from visitor numbers, and skips bots. The destination visit is counted only if the destination runs Runlight. For your own pages, compare clicks with visits for the link's UTM tags: clicks running well ahead (more than ~40%) usually means people leave before the page loads, or the destination isn't tracked.
@@ -48,12 +48,12 @@ Point to the `utm-builder` skill in the analytics plugin for a naming convention
 | <campaign> | | | | | |
 | Site average | | | | | |
 
-**Best link/placement:** <utm_content or short link> — <numbers>
+**Best link/placement:** <utm_content or short link> · <numbers>
 **Landed on:** <top entry pages>
 **Decay:** <x>% of visits in the first 24h
 
 **vs. previous sends:** <table or one line>
 
 **Fix for next time:** <tagging/naming issues>
-**Do next:** <1–3 actions>
+**Do next:** <1-3 actions>
 ```

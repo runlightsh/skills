@@ -1,6 +1,6 @@
 ---
 name: launch-playbook
-description: Run the analytics side of a product, feature, or content launch end to end — a pre-launch tracking checklist, tagged links per channel, launch-day monitoring, and a 7-day postmortem with what worked. Use for "I'm launching on Product Hunt/Hacker News/X tomorrow", "launch checklist", "prep tracking for a launch", "monitor my launch", "launch postmortem", or "how did the launch go".
+description: Run the analytics side of a product, feature, or content launch end to end, with a pre-launch tracking checklist, tagged links per channel, launch-day monitoring, and a 7-day postmortem with what worked. Use for "I'm launching on Product Hunt/Hacker News/X tomorrow", "launch checklist", "prep tracking for a launch", "monitor my launch", "launch postmortem", or "how did the launch go".
 ---
 
 # Launch playbook
@@ -41,7 +41,7 @@ Use `runlight-spike-detective` and `runlight-campaign-report` (or the same logic
 - Total launch-attributable visits (excess over baseline), by source, with share.
 - Conversions and rate by source; revenue if tracked.
 - Quality: bounce, duration, journeys from the main landing page; where people dropped.
-- **Stickiness:** daily baseline in days 8–14 vs. the pre-launch baseline. A launch that lifts the baseline beats a bigger spike that vanishes.
+- **Stickiness:** daily baseline in days 8-14 vs. the pre-launch baseline. A launch that lifts the baseline beats a bigger spike that vanishes.
 - Newsletter subscribers gained (if the email platform is connected).
 - What to repeat and what to skip next launch.
 

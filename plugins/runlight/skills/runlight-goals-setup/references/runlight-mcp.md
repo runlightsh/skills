@@ -8,17 +8,17 @@ Shared range inputs: `site` (id from `list_sites`; defaults to the first site), 
 
 | Tool | Returns | Extra inputs | Compare? |
 |---|---|---|---|
-| `list_sites` | id, name, hostnames, timezone, last visit | none | – |
-| `get_stats` | visitors, visits, pageviews, views per visit, bounce rate (0–1), visit duration (ms), plus `previous` | `compare`, `compare_from`, `compare_to` | ✅ |
+| `list_sites` | id, name, hostnames, timezone, last visit | none | n/a |
+| `get_stats` | visitors, visits, pageviews, views per visit, bounce rate (0-1), visit duration (ms), plus `previous` | `compare`, `compare_from`, `compare_to` | ✅ |
 | `get_timeseries` | the same numbers per hour/day/week/month, comparison points lined up by position | `interval`, compare inputs | ✅ |
-| `get_breakdown` | rows for one dimension, most visitors first | `dimension` (required), `limit` (1–100, default 10), `page` | ❌ |
-| `list_goals` | every goal: id, conversions, converted visitors, rate (0–1), revenue, plus `previous` | compare inputs | ✅ |
+| `get_breakdown` | rows for one dimension, most visitors first | `dimension` (required), `limit` (1-100, default 10), `page` | ❌ |
+| `list_goals` | every goal: id, conversions, converted visitors, rate (0-1), revenue, plus `previous` | compare inputs | ✅ |
 | `get_goal` | one goal over time, by channel, source, and page | `goal_id` (required, from `list_goals`) | ❌ |
-| `list_funnels` | each funnel's steps and visits reaching each, in order, within one visit | – | ❌ |
-| `get_journeys` | top pages per step, drop-offs, flows, commonest paths (a refresh counts once) | `steps` (2–8, default 5), `start`, `end` | ❌ |
-| `get_event_properties` | property names and values for one event, most common first | `event` (required), `key`, `limit` (1–100, default 25) | ❌ |
-| `get_visit_times` | `grid[weekday][hour]`, Monday first, site timezone | – | ❌ |
-| `get_realtime` | people in the last 5 minutes, pages, sources, countries, latest activity | `site` only | – |
+| `list_funnels` | each funnel's steps and visits reaching each, in order, within one visit | none | ❌ |
+| `get_journeys` | top pages per step, drop-offs, flows, commonest paths (a refresh counts once) | `steps` (2-8, default 5), `start`, `end` | ❌ |
+| `get_event_properties` | property names and values for one event, most common first | `event` (required), `key`, `limit` (1-100, default 25) | ❌ |
+| `get_visit_times` | `grid[weekday][hour]`, Monday first, site timezone | none | ❌ |
+| `get_realtime` | people in the last 5 minutes, pages, sources, countries, latest activity | `site` only | n/a |
 | `list_links` | short links, destinations, clicks in range | `site`, `period`/`from`/`to` only | ❌ |
 
 **Comparing tools that have no `compare`:** call the tool twice, once with `from`/`to` for the current window and once for the previous window, and compute the deltas yourself.
@@ -26,7 +26,7 @@ Shared range inputs: `site` (id from `list_sites`; defaults to the first site), 
 **More than 100 rows:** page through with `page: 2, 3…`. The HTTP API's `GET /runlight/api/breakdown` allows `limit` up to 1000 and `format=csv`.
 
 ## Breakdown rows
-`value`, `visitors`, and depending on the dimension: `visits`, `pageviews`, `events`, `bounceRate` (0–1), `visitDuration` (ms, visit dimensions), `timeOnPage` (ms, mean engaged time per pageview, for `page`), `scrollDepth` (mean %, for `page`), `fetches` and `claimed` (AI agents). Entry/exit rows sort by visits.
+`value`, `visitors`, and depending on the dimension: `visits`, `pageviews`, `events`, `bounceRate` (0-1), `visitDuration` (ms, visit dimensions), `timeOnPage` (ms, mean engaged time per pageview, for `page`), `scrollDepth` (mean %, for `page`), `fetches` and `claimed` (AI agents). Entry/exit rows sort by visits.
 
 ## Periods
 `today`, `yesterday`, `7d`, `30d` (default), `90d`, `month` (so far), `last_month`, `year` (so far), `12mo`, `all`, or `from`/`to` (YYYY-MM-DD, inclusive). Dates are in the site's timezone.
@@ -73,7 +73,7 @@ Base `<origin>/runlight/api`, `?site=<id>` to pick the site, `content-type: appl
 | Endpoint | Body | `manage` token? |
 |---|---|---|
 | `POST /goals`, `PATCH`/`DELETE /goals/:id` | `{ "name", "kind": "event"\|"page"\|"click", "match", "clickBy": "selector"\|"link", "valueMode": "none"\|"fixed"\|"prop", "value", "valueProp" (default "revenue"), "currency" (default "USD") }` | ✅ |
-| `POST /funnels`, `PATCH`/`DELETE /funnels/:id` | `{ "name", "steps": [{ "kind": "page"\|"event", "match" }] }`, 2–8 steps | ✅ |
+| `POST /funnels`, `PATCH`/`DELETE /funnels/:id` | `{ "name", "steps": [{ "kind": "page"\|"event", "match" }] }`, 2-8 steps | ✅ |
 | `POST /links`, `PATCH`/`DELETE /links/:id` | `{ "url", "slug"?, "name"?, "domain"? }` | ✅ |
 | `POST /links/import` | `{ "rows": [{ "url", "slug"?, "name"?, "domain"? }] }`, up to 5,000 | ❌ needs `RUNLIGHT_TOKEN` or a signed-in dashboard session |
 | `POST /shares` | `{ "name" }` → `share.path` = `/runlight/share/<id>` | ✅ |

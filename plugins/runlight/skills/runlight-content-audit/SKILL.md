@@ -1,6 +1,6 @@
 ---
 name: runlight-content-audit
-description: Audit a site's content with Runlight data and sort every meaningful page into update, expand, consolidate, or retire. Use for "which blog posts should I update", "content audit", "what content is working", "what should I write more of", "find dead pages", or SEO content pruning, when the Runlight MCP is connected.
+description: Audit a site's content with Runlight data and sort every meaningful page into expand, update, fix the exit, consolidate, retire, or leave alone. Use for "which blog posts should I update", "content audit", "what content is working", "what should I write more of", "find dead pages", or SEO content pruning, when the Runlight MCP is connected.
 ---
 
 # Content audit
@@ -15,9 +15,9 @@ Turn page-level data into a short, ranked to-do list. Read `references/runlight-
 ## Data pass
 1. `list_sites` → timezone.
 2. `get_breakdown` → `page`, `limit: 100`, paging with `page: 2, 3…` until rows fall below the traffic floor. Run it for both windows (`from`/`to`), since breakdowns have no comparison input. Page rows carry `visitors`, `pageviews`, `timeOnPage` (ms of engaged time per view), and `scrollDepth` (%), which are the engagement signals to use.
-3. `get_breakdown` → `entry`: which pages people land on first (the SEO/social front doors). Entry rows carry `visits`, `bounceRate` (0–1), and `visitDuration` (ms).
+3. `get_breakdown` → `entry`: which pages people land on first (the SEO/social front doors). Entry rows carry `visits`, `bounceRate` (0-1), and `visitDuration` (ms).
 4. `get_breakdown` → `exit`: where visits end.
-5. `get_breakdown` → `page` filtered `channel:is:Organic Search` — search-driven pages specifically.
+5. `get_breakdown` → `page` filtered `channel:is:Organic Search`, for search-driven pages specifically.
 6. `get_breakdown` → `entry` filtered `channel:is:AI` (pages AI answers send people to) and `get_breakdown` → `ai_page` (pages AI agents fetch; this one ignores filters).
 7. `list_goals`, then `get_goal` with the primary goal's `goal_id` → conversions by page. A post that converts is worth more than a post that ranks.
 
@@ -43,7 +43,7 @@ Use 404 events (`get_event_properties` for event `404`, key `path`) to list brok
 <n> pages reviewed, <m> skipped for low traffic.
 
 **Top 5 moves** (biggest expected impact first)
-1. <Verdict> — <page> — <why, with numbers> — <specific action>
+1. <Verdict> · <page> · <why, with numbers> · <specific action>
 …
 
 **By verdict**
@@ -52,7 +52,7 @@ Use 404 events (`get_event_properties` for event `404`, key `path`) to list brok
 
 **Broken links people hit:** <path → suggested redirect>, …
 
-**Patterns:** <1–3 observations: e.g. "Tutorials outperform opinion posts 3:1 on time and conversions.">
+**Patterns:** <1-3 observations: e.g. "Tutorials outperform opinion posts 3:1 on time and conversions.">
 ```
 
 Keep the table to the pages with a verdict other than "Leave alone" unless the user wants the full list; offer a CSV of everything.
