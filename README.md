@@ -86,7 +86,7 @@ npx skills add runlightsh/skills --skill utm-builder --skill ab-test
 /plugin install analytics@runlight
 ```
 
-**Claude apps (claude.ai, desktop, mobile):** zip any skill folder, for example `plugins/runlight/skills/runlight-spike-detective/`, and upload it in the Skills section of Settings.
+**Claude apps (claude.ai, desktop, mobile):** each skill is attached as its own zip to the [latest release](https://github.com/runlightsh/skills/releases/latest). Download the ones you want, then in Claude open **Settings**, find **Skills**, and upload them.
 
 **Other agents:** each skill is a plain folder with a `SKILL.md`, so copy it wherever your agent loads skills from.
 
@@ -109,11 +109,11 @@ plugins/
   runlight/   .claude-plugin/plugin.json + skills/*/SKILL.md
   analytics/  .claude-plugin/plugin.json + skills/*/SKILL.md (+ scripts/)
 shared/       source of truth for references copied into Runlight skills
-scripts/sync-shared.sh, scripts/check.sh
-.github/workflows/check.yml
+scripts/sync-shared.sh, scripts/check.sh, scripts/package.sh
+.github/workflows/check.yml, .github/workflows/release.yml
 ```
 
-To change a shared reference, edit the file in `shared/`, then run `bash scripts/sync-shared.sh`. Running `bash scripts/sync-shared.sh --check` fails if any copy has drifted. `bash scripts/check.sh` runs that plus frontmatter, dash, and script checks, and CI runs it with `claude plugin validate .` on every push and pull request.
+To change a shared reference, edit the file in `shared/`, then run `bash scripts/sync-shared.sh`. Running `bash scripts/sync-shared.sh --check` fails if any copy has drifted. `bash scripts/check.sh` runs that plus frontmatter, dash, and script checks, and CI runs it with `claude plugin validate .` on every push and pull request. Pushing a `v*` tag runs the checks, zips each skill with `bash scripts/package.sh`, and attaches the zips to a GitHub release.
 
 ## License
 
