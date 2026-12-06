@@ -1,10 +1,16 @@
 # Runlight Skills
 
+[![Agent skill on skills.sh](https://skills.sh/b/runlightsh/skills)](https://skills.sh/runlightsh/skills)
+
 **Agent skills that turn your analytics into decisions. Built for [Runlight](https://runlight.sh), useful anywhere.**
 
 Open source skills that install tracking, explain traffic spikes, audit funnels, and show you what AI agents read. They work with Runlight's MCP server, and there's a separate set of tool-agnostic skills for dev, marketing, and product teams.
 
 Analytics tools give your AI the numbers. These skills give it judgement: which questions to ask, in what order, what counts as signal versus noise, and how to end with something you can actually do.
+
+```bash
+npx skills add runlightsh/skills
+```
 
 ## Two plugins
 
@@ -59,7 +65,20 @@ These pull data from Runlight's MCP when it's connected, from another analytics 
 
 ## Install
 
-**Claude Code**
+**Any agent, with the skills CLI**
+
+```bash
+npx skills add runlightsh/skills
+```
+
+The [skills CLI](https://skills.sh) asks which agents you use and which skills you want, and puts them where each agent looks. To install one skill, name it with `--skill` (repeat it for a few):
+
+```bash
+npx skills add runlightsh/skills --skill runlight-spike-detective
+npx skills add runlightsh/skills --skill utm-builder --skill ab-test
+```
+
+**Claude Code, as plugins**
 
 ```bash
 /plugin marketplace add runlightsh/skills
