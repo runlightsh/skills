@@ -19,7 +19,7 @@ Verify, don't assume. Check each item and mark ✅ / ❌ / n/a:
 - [ ] Load is fine: the analytics store and the site can take a spike (cache headers, CDN; for Runlight on SQLite at very high volume, consider Postgres or ClickHouse ahead of time).
 
 **Links**
-- [ ] One `utm_campaign` for the whole launch (`2026-11-<product>-launch`), with `utm_source` per channel: `producthunt`, `hacker-news`, `x`, `linkedin`, `reddit`, `newsletter`, `discord`, and `utm_content` per placement. Use `utm-builder` or `runlight-link-kit`.
+- [ ] One `utm_campaign` for the whole launch (`2026-11-<product>-launch`), with `utm_source` per channel you post to yourself: `producthunt`, `x`, `linkedin`, `newsletter`, `discord`, and `utm_content` per placement. Use `utm-builder` or `runlight-link-kit`.
 - [ ] Leave community submissions untagged (Hacker News, Reddit); UTM-laden URLs look spammy there, and the referrer identifies them anyway.
 - [ ] Short links for anything spoken or printed (podcasts, slides, QR).
 

@@ -50,4 +50,4 @@ Default to a single web page (an artifact the user can share) or a doc. Sections
 7. Booking contact and process.
 
 ## Output
-The media kit (page or doc), plus a short note listing every number's source and anything the user should verify before sending. Offer an outreach email template, in the email compose card if the user wants a draft.
+The media kit (page or doc), plus a short note listing every number's source and anything the user should verify before sending. Offer an outreach email template, as a draft in their email tool if one is connected.

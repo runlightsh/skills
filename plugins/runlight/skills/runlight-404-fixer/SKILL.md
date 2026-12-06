@@ -9,7 +9,7 @@ From "people hit these dead URLs" to a reviewed diff. Read `references/runlight-
 
 ## 1. Make sure 404s are being recorded
 Runlight records a `404` event (property `path`) only when the not-found template's script tag has `data-404`. The WordPress, Drupal, and Craft plugins add it automatically.
-- `get_breakdown` → `event` for `90d`. No `404` row → find the not-found template (`app/views/errors/not_found`, `app/not-found.tsx`, `404.html`, `templates/404.twig`, theme `404.php`…), propose adding `data-404` to the script tag, and stop there until it's deployed and has collected data.
+- `get_breakdown` → `event` for `90d`. No `404` row means either nothing 404'd or `data-404` is missing. Find the not-found template (`app/views/errors/not_found`, `app/not-found.tsx`, `404.html`, `templates/404.twig`, theme `404.php`…), propose adding `data-404` to the script tag, and stop there until it's deployed and has collected data.
 
 ## 2. Pull the broken paths
 - `get_event_properties` for event `404`, key `path`, `limit: 100`, period `90d` (or `30d` for busy sites). Keep counts.
@@ -32,7 +32,7 @@ Mark confidence: **high** (git history or exact slug), **medium** (keyword match
 | Stack | Where |
 |---|---|
 | Rails | `config/routes.rb`: `get "/old", to: redirect("/new", status: 301)` |
-| Next.js | `next.config.js` `async redirects()` with `permanent: true` |
+| Next.js | `next.config.js` `async redirects()` with `permanent: true` (sends 308) |
 | Nginx | `location = /old { return 301 /new; }` |
 | Apache | `.htaccess`: `Redirect 301 /old /new` |
 | Netlify / Cloudflare Pages | `_redirects`: `/old /new 301` |
@@ -42,7 +42,7 @@ Mark confidence: **high** (git history or exact slug), **medium** (keyword match
 | Laravel | `Route::redirect('/old', '/new', 301);` |
 | Express | `app.get('/old', (req, res) => res.redirect(301, '/new'))` |
 
-Use whatever pattern the project already uses for redirects; if there's an existing redirects file, append to it in the same style. Use 301 for permanent moves. Fix internal links at their source too (grep the codebase/content for the old path).
+Use whatever pattern the project already uses for redirects; if there's an existing redirects file, append to it in the same style. Use 301 for permanent moves (308 where the framework's "permanent" option sends it; search engines treat both the same). Fix internal links at their source too (grep the codebase/content for the old path).
 
 ## 5. Verify
 After the user deploys, re-run `get_event_properties` for `404` over the following week; fixed paths should disappear. Locally, `curl -I <origin>/<old-path>` should return 301 with the right `Location`.

@@ -12,16 +12,16 @@ Visits are vanity, signups are sanity, revenue is reality. Join them honestly.
 | Method | How | Good for | Limits |
 |---|---|---|---|
 | **A. Revenue events in analytics** | Fire a purchase event with the amount after payment succeeds (Runlight: `runlight("Purchase", { revenue: 49, plan: "pro" })` + a goal taking its amount from the `revenue` property). | Revenue by channel/source/page/campaign in the analytics tool directly. | Same-session attribution: counts the visit where the purchase happened. Misses renewals and later conversions. |
-| **B. Capture source at signup** | Store the first-touch `utm_*`, referrer, and landing page on the user/customer record at signup (server-side, from the request or a first-party value). Join with the payments table. | True lifetime revenue per channel, renewals, refunds, CAC. | Needs a small code change and your own database. Respect consent rules if you store anything client-side. |
+| **B. Capture source at landing** | Record `utm_*`, referrer, and landing page when the visitor first lands, carry them to signup, and store them on the user/customer record. Join with the payments table. | True lifetime revenue per channel, renewals, refunds, CAC. | Needs a small code change and your own database. Carrying values in device storage (a cookie, sessionStorage) may need consent in the EU/UK. |
 | **C. Export join** | Payments CSV + analytics breakdowns by day/campaign, matched on date and campaign. | Quick, rough answers with zero code. | Correlational only; fine for "did the launch month make money", weak for channel comparisons. |
 
 Recommend A for most small sites, add B when subscriptions or long sales cycles matter. Use C for a first look.
 
 ## Implementing A or B
-- Fire revenue events server-side-confirmed: from the success page after the payment provider redirects with a verified session, or from the payment webhook. Never on the "Buy" click.
+- Fire revenue events from the browser on the success page, after the payment provider redirects back with a session you've verified server-side. Not from a payment webhook: a webhook has no visit attached, so the analytics tool can't credit a channel. Never on the "Buy" click.
 - Amount in the main currency unit (49.99, not 4999 cents) unless the tool specifies otherwise; one currency per goal. Runlight shows currencies side by side without converting.
-- Decide what counts: initial payment only (new revenue) or every renewal (cash). Use separate events/goals if both matter (`Purchase`, `Renewal`).
-- For B: add columns like `signup_source`, `signup_medium`, `signup_campaign`, `signup_referrer`, `signup_landing_page` on users; populate from the request at signup; never overwrite later. No personal data in analytics events.
+- Method A sees only purchases made during a visit, so it measures new revenue. Renewals happen without a visit; count them with method B or the billing system.
+- For B: add columns like `signup_source`, `signup_medium`, `signup_campaign`, `signup_referrer`, `signup_landing_page` on users. Capture them on the landing request: by the signup request the referrer is your own site and the UTMs are gone unless signup happens on the landing page. Carry them in the server session (or first-party storage, with the consent caveat above), write them once at signup, and never overwrite them. No personal data in analytics events.
 
 ## Analysis
 Period: last 90 days (or 12 months for subscriptions).

@@ -11,12 +11,13 @@ import argparse
 import csv
 import re
 import sys
+import unicodedata
 from collections import defaultdict
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote_plus, urlencode, urlsplit, urlunsplit
 
 ALLOWED_MEDIUMS = {
     "email", "social", "paid-social", "cpc", "display", "referral",
-    "affiliate", "sponsorship", "qr", "podcast", "video", "organic", "sms", "push",
+    "affiliate", "sponsorship", "qr", "podcast", "video", "sms", "push",
 }
 PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
 REQUIRED = ["utm_source", "utm_medium", "utm_campaign"]
@@ -24,8 +25,13 @@ EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", re.I)
 LONG_ID_RE = re.compile(r"\d{6,}")
 
 
+def ascii_fold(value):
+    """Strip accents (Caf\u00e9 -> Cafe) and drop anything else outside ASCII."""
+    return unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+
+
 def normalise(value):
-    v = value.strip().lower()
+    v = ascii_fold(value).strip().lower()
     v = re.sub(r"[\s_]+", "-", v)
     v = re.sub(r"[^a-z0-9\-.]", "", v)
     v = re.sub(r"-{2,}", "-", v).strip("-")
@@ -46,6 +52,8 @@ def value_issues(param, value):
         issues.append("spaces")
     if "_" in value:
         issues.append("underscores (use hyphens)")
+    if not value.isascii():
+        issues.append("accented or non-ASCII characters")
     if EMAIL_RE.search(value):
         issues.append("looks like an email address (PII)")
     elif LONG_ID_RE.search(value):
@@ -59,7 +67,9 @@ def tag(url, source, medium, campaign, content=None, term=None):
     parts = urlsplit(url.strip())
     if not parts.scheme or not parts.netloc:
         raise ValueError(f"not an absolute URL: {url!r}")
-    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k not in PARAMS]
+    # Keep the existing query byte for byte (signed URLs, valueless flags), dropping only old UTM tags.
+    kept = [s for s in parts.query.split("&") if s and unquote_plus(s.split("=", 1)[0]) not in PARAMS]
+    added = []
     values = {"utm_source": source, "utm_medium": medium, "utm_campaign": campaign,
               "utm_content": content, "utm_term": term}
     warnings = []
@@ -68,11 +78,18 @@ def tag(url, source, medium, campaign, content=None, term=None):
         if not raw:
             continue
         for issue in value_issues(p, raw):
-            if issue.startswith(("uppercase", "spaces", "underscores", "leading")):
+            if issue.startswith(("uppercase", "spaces", "underscores", "leading", "accented")):
                 continue  # fixed by normalising
             warnings.append(f"{p}: {issue}")
-        query.append((p, normalise(raw)))
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment)), warnings
+        value = normalise(raw)
+        if not value:
+            if p in REQUIRED:
+                raise ValueError(f"{p} {raw!r} is empty once normalised; use letters or digits")
+            warnings.append(f"{p}: {raw!r} is empty once normalised, so it was left out")
+            continue
+        added.append((p, value))
+    query = "&".join(kept + ([urlencode(added)] if added else []))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment)), warnings
 
 
 def cmd_build(a):

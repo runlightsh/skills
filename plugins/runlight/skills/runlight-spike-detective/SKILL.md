@@ -1,6 +1,6 @@
 ---
 name: runlight-spike-detective
-description: Investigate a traffic spike or drop in Runlight and explain where it came from, what those visitors did, and whether it mattered. Use for "why did traffic spike/drop", "where did these visitors come from", "did my launch/HN post/newsletter work", "launch postmortem", "we got featured, what happened", or any sudden change, when the Runlight MCP is connected.
+description: Investigate a traffic spike or drop in Runlight and explain where it came from, what those visitors did, and whether it mattered. Use for "why did traffic spike/drop", "where did these visitors come from", "did my HN post work", "we got featured, what happened", or any sudden change, when the Runlight MCP is connected. For a full launch plan or day-7 launch postmortem use launch-playbook; for a planned send or campaign use runlight-campaign-report.
 ---
 
 # Spike detective
@@ -18,7 +18,7 @@ Restrict to the spike window (`from`/`to`) and compare with the baseline window.
 2. `get_breakdown` → `entry` to see which page they landed on.
 3. `get_breakdown` → `country` only if the source is unclear (a regional news site, a time-zone tell).
 
-Compute each source's share of the **excess** (spike-window visits minus baseline-window visits, scaled to the same length), not of total traffic. One source usually explains most of it; if three do, say so.
+Compute each source's share of the **excess**, not of total traffic: the source's visits in the spike window minus its visits in a baseline window of the same length (the same hours one week earlier, or the mean of that window over the previous 4 weeks). One source usually explains most of it; if three do, say so.
 
 **If it's a drop**, also check: did `get_breakdown` → `page` lose one big page (deindexed, redirected, deleted)? Did a channel go to ~0 (tracking broke, a campaign ended)? Is the drop present across every source evenly (that smells like tracking, a deploy, or a broken script tag, not demand)?
 

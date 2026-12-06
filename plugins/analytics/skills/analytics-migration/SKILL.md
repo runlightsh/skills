@@ -1,6 +1,6 @@
 ---
 name: analytics-migration
-description: Plan and execute a move from one analytics tool to another (Google Analytics GA4/UA, Plausible, Fathom, Umami, Simple Analytics, PostHog, Matomo, or Mixpanel to Runlight or any other tool), mapping events, goals, UTMs, and history, running both in parallel, and cutting over safely. Use for "migrate off Google Analytics", "switch analytics provider", "replace GA4", "move from Plausible/Umami to Runlight", or "import my old analytics data".
+description: Plan and execute a move from one analytics tool to another (Google Analytics 4, Plausible, Fathom, Umami, Simple Analytics, PostHog, Matomo, or Mixpanel to Runlight or any other tool), mapping events, goals, UTMs, and history, running both in parallel, and cutting over safely. Use for "migrate off Google Analytics", "switch analytics provider", "replace GA4", "move from Plausible/Umami to Runlight", or "import my old analytics data".
 ---
 
 # Analytics migration
@@ -31,13 +31,13 @@ Call out everything with **no equivalent** explicitly (user-level cohorts, cross
 
 ## 3. History
 Options, cheapest first:
-1. **Keep the old tool read-only** for historical lookups (GA4 data stays until retention expires; export what you need before you close anything).
+1. **Keep the old tool read-only** for historical lookups. GA4's standard reports stay available; its data retention setting (2 or 14 months) limits explorations. Export what you need before you close anything. (Universal Analytics data was deleted in 2024, so there is nothing left to export from it.)
 2. **Export summaries** (monthly visitors, top pages, sources, conversions) to CSV/Sheets for year-over-year comparisons.
 3. **Import** if the target supports it. Runlight imports Umami visit history (`POST /runlight/api/import/umami/websites` to list the account's sites, then `POST /runlight/api/import/umami/visits` with a cursor loop) and accepts a visits CSV, up to 2,000 rows per call, oldest first (`POST /runlight/api/import/csv/visits`; the format is at https://runlight.sh/docs/dashboard/ and the endpoints at https://runlight.sh/docs/api/). Imports need `RUNLIGHT_TOKEN` or a signed-in dashboard session, not a read or manage token, and Settings → Import does the same without code. Short links import from Umami, Dub, Bitly, Short.io, and Rebrandly. Don't promise an import path the docs don't describe.
 
 ## 4. Run in parallel (2-4 weeks)
 - Install the new tool alongside the old one (use `runlight-install` for Runlight).
-- Compare daily totals, top pages, top sources, and each mapped goal. Expect differences: cookieless tools typically count **more** visitors than consent-gated GA4 (no banner rejection) and fewer bots; definitions of "visit" and "bounce" differ. Explain differences; don't chase exact parity.
+- Compare daily totals, top pages, top sources, and each mapped goal. Expect differences: cookieless tools typically count **more** visitors than consent-gated GA4 (no banner rejection) and fewer bots; definitions of "visit" and "bounce" differ. Runlight counts a visitor once per day, so compare visitors day by day; a multi-day Runlight total sums daily counts and runs well above a tool that counts users across days. Explain differences; don't chase exact parity.
 - Fix any mapping where the *trend* disagrees, not just the level.
 
 ## 5. Cut over

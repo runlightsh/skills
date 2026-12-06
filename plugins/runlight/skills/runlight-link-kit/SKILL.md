@@ -19,7 +19,7 @@ Apply one convention (match the team's if they have one; otherwise):
 - `utm_campaign` = the issue or launch slug (`issue-42`, `2026-11-runlight-launch`), identical for every link in the draft
 - `utm_content` = the placement, derived from position or anchor text: `hero`, `cta-button`, `sponsor-1`, `footer`, `ps`. Make each unique within the draft so `runlight-campaign-report` can tell links apart.
 
-Only tag links pointing at your own sites (UTMs on someone else's site are their data, not yours). External links get short links for click counts, without UTMs, unless the user says otherwise. If the `utm-builder` skill is installed, its script (`scripts/utm.py build-csv`) can do the tagging and linting.
+Only tag links pointing at your own sites (UTMs on someone else's site are their data, not yours). External links get short links for click counts, without UTMs, unless the user says otherwise. If the `utm-builder` skill is installed, its `utm.py build-csv` script can do the tagging and linting.
 
 ## 3. Create the short links
 The MCP is read-only. Creating links needs the HTTP API; **show the user the full list and ask before writing.**
@@ -35,7 +35,7 @@ curl -X POST "<origin>/runlight/api/links/import" \
 - The response says which rows failed (slug taken, bad URL); fix and retry only those.
 - No token available → output a CSV with `name,url,slug,domain` columns (`name` and `url` required) for Settings → Import → Short links, or the tagged links if they'd rather not shorten.
 
-**Importing from another shortener:** Runlight imports from Umami, Dub, Bitly, Short.io, and Rebrandly under Settings → Import → Short links (or `POST /runlight/api/links/import/<source>` with a cursor loop and `RUNLIGHT_TOKEN`). How much click history comes across depends on the service and plan. Credentials are used once and never stored; re-running skips existing links. Prefer the dashboard; run it via the API only with the user's explicit go-ahead.
+**Importing from another shortener:** Runlight imports from Umami, Dub, Bitly, Short.io, and Rebrandly under Settings → Import → Short links (or `POST /runlight/api/links/import/<source>` with a cursor loop and `RUNLIGHT_TOKEN`). How much click history comes across depends on the service and plan. The key or password is sent with each step and never saved; re-running skips links that already exist. Prefer the dashboard; run it via the API only with the user's explicit go-ahead.
 
 ## 4. Return the draft
 Replace each original URL with its short link (or tagged URL) in place, preserving formatting and anchor text. Leave untouched links exactly as they were.

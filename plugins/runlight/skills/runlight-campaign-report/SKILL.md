@@ -1,6 +1,6 @@
 ---
 name: runlight-campaign-report
-description: Report how a newsletter send, social post, launch, sponsorship, or ad campaign performed using Runlight UTM tags and short links, covering clicks, visits, engagement, and conversions per link and per channel. Use for "how did my newsletter do", "which link got the most clicks", "campaign report", "did the sponsorship pay off", "compare my UTM campaigns", when the Runlight MCP is connected.
+description: Report how a newsletter send, social post, launch, sponsorship, or ad campaign performed using Runlight UTM tags and short links, covering clicks, visits, engagement, and conversions per link and per channel. Use for "how did my newsletter do", "which link got the most clicks", "campaign report", "did the sponsorship pay off", "compare my UTM campaigns", when the Runlight MCP is connected. For trends across many newsletter issues joined with email platform stats, use newsletter-loop.
 ---
 
 # Campaign report

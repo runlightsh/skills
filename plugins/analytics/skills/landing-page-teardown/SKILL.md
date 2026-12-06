@@ -10,6 +10,7 @@ Data says **where** the page fails. Looking at the page says **why**. Do both; n
 ## 1. The numbers (if any data source is connected)
 Runlight MCP, another analytics MCP, or an export. For the page as an **entry page** over 30-90 days:
 - Visits as entry, bounce rate, visit duration vs. the site average (Runlight: `get_stats` filtered `entry:is:<path>`).
+- Engagement on the page itself: time on page and scroll depth (Runlight: `get_breakdown` → `page` filtered `page:is:<path>`, then read the row for `<path>`: `timeOnPage` in ms, `scrollDepth` in %).
 - Sources landing here (`get_breakdown` → `source`/`channel` filtered `entry:is:<path>`). Intent differs a lot by source; judge the page against the traffic it actually gets.
 - Device split, and bounce/conversion by device.
 - Next steps after landing (`get_journeys` with `start` = the page) and exits.

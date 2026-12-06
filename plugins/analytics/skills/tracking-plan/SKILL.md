@@ -18,21 +18,21 @@ Each event must map to at least one question. Write that mapping down.
 
 ## 2. Naming convention
 Default (adjust to an existing convention if the codebase has one; consistency beats taste):
-- **Events:** `Object Action` in Title Case, past tense for completed things: `Account Created`, `Plan Purchased`, `Invite Sent`, `Export Downloaded`. Exception: tools that prefer `snake_case` (`account_created`); pick one and use it everywhere.
-- **Properties:** `snake_case`, units in the name: `amount_usd`, `duration_ms`, `plan`, `source`.
+- **Events:** `Object action` in sentence case, past tense for completed things: `Account created`, `Plan purchased`, `Invite sent`, `Export downloaded` (this matches Runlight's built-ins, `Outbound link` and `File download`). Exception: tools that prefer `snake_case` (`account_created`); pick one and use it everywhere.
+- **Properties:** `snake_case`, units in the name: `amount_usd`, `duration_ms`, `plan`, `source`. Exception: a property a tool reads by name keeps that name (Runlight's revenue goals read `revenue` by default).
 - **Booleans:** `is_` / `has_` prefixes.
 - **Never** put IDs, emails, names, free text, or anything personal in names or properties. Use enums (`plan: "pro"`), not free text.
 - Fire on **outcome**, not intent: after the server confirms, not on button click.
-- Pageviews are not events; don't create `Pricing Viewed` if a page-based goal covers it.
+- Pageviews are not events; don't create `Pricing viewed` if a page-based goal covers it.
 
 ## 3. Write the plan
 Produce `tracking-plan.yaml` (or update the existing one) at the repo root or `docs/analytics/`:
 
 ```yaml
 version: 1
-convention: { events: "Object Action, Title Case", properties: "snake_case" }
+convention: { events: "Object action, sentence case", properties: "snake_case" }
 events:
-  - name: Account Created
+  - name: Account created
     question: How many signups per week, and from which channel?
     trigger: After POST /signup returns 201 (server-confirmed)
     where: app/controllers/registrations_controller.rb, client: SignupForm onSuccess
@@ -51,8 +51,8 @@ From the YAML, generate a small typed wrapper so names can't drift: TypeScript u
 
 ```ts
 type Events = {
-  "Account Created": { method: "email" | "google" | "github"; plan: "free" | "trial" };
-  "Plan Purchased": { plan: "pro" | "team"; revenue: number };
+  "Account created": { method: "email" | "google" | "github"; plan: "free" | "trial" };
+  "Plan purchased": { plan: "pro" | "team"; revenue: number };
 };
 export function track<E extends keyof Events>(name: E, props: Events[E]) {
   window.runlight?.(name, props); // or posthog.capture / plausible / gtag

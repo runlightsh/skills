@@ -32,8 +32,9 @@ From the codebase and, if possible, a live page load with network inspection:
 - "Reject" not actually stopping the tools.
 - PII leaking into analytics through URLs (`/reset?token=`, `?email=`, `/users/jane@x.com/`), fragments, page titles, or event properties. Tools differ: Runlight drops query strings except UTM tags but stores paths, titles, and event properties as sent (and fragments with `data-hash`); GA4 keeps full URLs. Recommend scrubbing with Runlight's `data-before-send` hook, GA4 redaction, or server-side stripping.
 - Privacy policy missing tools, purposes, retention, or transfer info, or describing tools that are no longer used.
-- Retention set longer than needed. (Runlight: `retentionMonths`; GA4: data retention setting.)
-- Do Not Track / Global Privacy Control not honoured where required (GPC is a valid opt-out signal under CCPA/CPRA and some other US state laws).
+- Retention set longer than needed. (Runlight: Settings → Data, or `retentionMonths` via `PATCH /runlight/api/sites/:id`; GA4: data retention setting.)
+- Global Privacy Control not honoured where required (GPC is a valid opt-out signal under CCPA/CPRA and several other US state laws). Do Not Track isn't legally binding in the major regimes, but California's CalOPPA requires the privacy policy to say how the site responds to it.
+- UK: the Data (Use and Access) Act 2025 amends PECR so some analytics storage can run without consent if users get clear information and a simple way to object. Check that the provision is in force and what the ICO's current guidance says before relying on it.
 - Quebec Law 25: privacy-by-default for identifying/profiling technologies; a person responsible for personal information named; privacy impact assessment for transfers outside Quebec.
 
 ## 4. Recommend

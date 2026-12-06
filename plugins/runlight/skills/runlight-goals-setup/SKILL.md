@@ -30,13 +30,13 @@ Pick the lightest option that measures the real outcome:
 | Option | When | How |
 |---|---|---|
 | **Page goal** | A success page exists (`/thanks`, `/welcome`, `/checkout/success`) | No code. Match with `*` if needed: `/thanks*`. |
-| **Event, server-confirmed** | Success happens after an API call | Call `runlight("Signup")` **after** the success response, not on submit. |
-| **Event with revenue** | Purchases | `runlight("Purchase", { revenue: 49, plan: "pro" })`. Send the initial payment only if you want new-sub counts. |
+| **Event, after success** | Success happens after an API call | Call `runlight("Signup")` in the browser **after** the server's success response, not on submit. |
+| **Event with revenue** | Purchases | `runlight("Purchase", { revenue: 49, plan: "pro" })` on the success page. Renewals happen without a visit, so count those in the billing system, not here. |
 | **`data-runlight` attribute** | Simple clicks, no JS | `<a data-runlight="Install copied" data-runlight-method="npm">` |
 | **Click goal (dashboard)** | Can't edit the markup | CSS selector or link pattern like `https://buy.stripe.com/*`. Only counts from when it's added. |
 
 Rules:
-- Event names: Title Case, human-readable, stable (`Signup`, `Purchase`, `Newsletter signup`). Never put IDs, emails, or user data in names or properties.
+- Event names: sentence case, human-readable, stable, matching the built-ins (`Outbound link`, `File download`): `Signup`, `Purchase`, `Newsletter signup`. Never put IDs, emails, or user data in names or properties.
 - Up to 30 properties per event; strings, numbers, booleans.
 - If code may run before the script loads, add the queue stub:
   `window.runlight = window.runlight || function () { (window.runlight.q = window.runlight.q || []).push(arguments); };`
@@ -46,7 +46,7 @@ Rules:
 MCP is read-only, so creating goals needs one of:
 - **The dashboard** (simplest): Settings → Goals / Funnels. Give the user exact values to paste: name, kind (event/page/click), match, value (none / fixed amount + currency / amount from property, default `revenue`). The dashboard's AI assistant (robot button) can also draft them for a one-click confirm.
 - **The HTTP API**: with `RUNLIGHT_TOKEN` or a site-scoped `manage` token, `?site=<id>`, `content-type: application/json`. Ask before running any write with the user's token.
-  - Goal: `POST /runlight/api/goals` with `{ "name": "Signup", "kind": "event", "match": "Signup" }`. Page goal: `"kind": "page", "match": "/thanks*"`. Click goal: `"kind": "click", "clickBy": "selector" | "link", "match": "#signup"`. Value: `"valueMode": "fixed", "value": 2, "currency": "USD"` or `"valueMode": "prop", "valueProp": "revenue"` (event goals only). Names are unique per site, up to 80 characters.
+  - Goal: `POST /runlight/api/goals` with `{ "name": "Signup", "kind": "event", "match": "Signup" }`. Page goal: `"kind": "page", "match": "/thanks*"`. Click goal: `"kind": "click", "clickBy": "selector" | "link", "match": "#signup"`. Value: `"valueMode": "fixed", "value": 2, "currency": "USD"` or `"valueMode": "prop", "valueProp": "revenue"` (event goals only). Names are unique per site (ignoring case), up to 80 characters.
   - Funnel: `POST /runlight/api/funnels` with `{ "name", "steps": [{ "kind": "page" | "event", "match": "..." }] }`, 2-8 steps.
   - Existing setup: `GET /runlight/api/goals?definitions=1`, `GET /runlight/api/funnels?definitions=1`.
 
@@ -55,7 +55,7 @@ Suggest one funnel for the main path, e.g. `/` → `/pricing` → event `Signup`
 Goals and funnels are computed at read time, so page and event goals immediately show history. Click goals don't.
 
 ## 4. Verify
-- Trigger each event once in a browser.
+- Trigger each event once in a real browser, on a host the site counts (automated browsers are dropped as bots; see the `hostnames` note in the reference for localhost).
 - `get_realtime`, then `get_breakdown` → `event` for `today` → the event appears.
 - `list_goals` for `today` → the goal counted it.
 - Ask the user to use `?runlight=ignore` afterwards if they don't want their test visits counted going forward.

@@ -17,7 +17,7 @@ Fewer, better-defined metrics beat a wall of charts. Output a one-page framework
 - **North star:** the one number that best captures value delivered *and* predicts revenue. It's usually a count of an engaged behaviour over time, not revenue or pageviews.
   - Newsletter: weekly engaged readers (opened or clicked in the last 4 sends).
   - SaaS: weekly active accounts doing the core action.
-  - Content site: monthly returning readers or engaged visits.
+  - Content site: monthly engaged visits (e.g. visits with 2+ pageviews or a goal), or returning readers if logins or an email list can count them (cookieless analytics can't).
   - Marketplace: successful transactions per week.
   - Indie tool / open source: weekly active installs or verified installs sending data.
 - **Inputs (3-5):** levers the team can move that drive the north star. Usually acquisition, activation, engagement/retention, monetisation.

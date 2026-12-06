@@ -25,7 +25,7 @@ Look at the repo root before touching anything:
 | `go.mod` | Go | `runlight.sh/go` · /docs/go/ |
 | `pom.xml` / `build.gradle` | Java | `sh.runlight:runlight` · /docs/java/ |
 | `*.csproj` | ASP.NET Core | `Runlight.AspNetCore` · /docs/dotnet/ |
-| `mix.exs` | Elixir (Phoenix, Plug) | `{:runlight, "~> 0.4"}` · /docs/elixir/ |
+| `mix.exs` | Elixir (Phoenix, Plug) | `{:runlight, "~> 0.6"}` · /docs/elixir/ |
 | `Cargo.toml` | Rust (axum, hyper, tower) | `runlight` + `runlight-sqlx` · /docs/rust/ |
 | `wp-config.php` / `wp-content/` | WordPress | plugin · /docs/wordpress/ |
 | `composer.json` with `drupal/core` | Drupal | module · /docs/drupal/ |
@@ -45,7 +45,7 @@ Follow the platform doc exactly. The universal checklist:
 - [ ] Routes mounted under `/runlight` for **every HTTP method**.
 - [ ] `<script defer src="/runlight/s.js"></script>` before `</head>` on every page (the root layout, base template, or theme header).
 - [ ] `RUNLIGHT_TOKEN` and `CRON_SECRET` added to env and `.env.example` with placeholder values. Never commit real values. Generate strong ones with `openssl rand -hex 32` and tell the user to set them in production.
-- [ ] Hourly scheduled `GET /runlight/api/check` with `Authorization: Bearer $CRON_SECRET` (vercel.json cron, system cron, GitHub Action, Cloudflare Cron Trigger, or whatever the project already uses). From code on a timer: `await rl.check()`; Rails: `bin/rails runlight:check`. Without it, visits still count, but email reports don't send, retention cleanup doesn't run, and long ranges load slower.
+- [ ] A scheduled call to `/runlight/api/check` (GET or POST), at least hourly, with `Authorization: Bearer $CRON_SECRET` (vercel.json cron, system cron, GitHub Action, Cloudflare Cron Trigger, or whatever the project already uses). From code on a timer: `await rl.check()`; Rails: `bin/rails runlight:check`. Without it, visits still count, but email reports don't send, retention cleanup doesn't run, and long ranges load slower.
 - [ ] Local SQLite file path (e.g. `./data/`) gitignored.
 - [ ] Optional, recommended: AI agent observation middleware (`rl.observe(request)` unawaited, or the platform's equivalent) so AI fetchers show up. Check the Next.js version rules in prompt.txt before adding it.
 
@@ -56,18 +56,18 @@ Follow the platform doc exactly. The universal checklist:
 - **CSP headers** → allow `script-src 'self'` for `/runlight/s.js` and `connect-src 'self'`.
 - **Middleware/auth** that blocks unknown routes → exempt `/runlight/*`.
 - **Static export / CDN-only hosting** → library install won't run there; use the standalone server.
-- **Do not add a cookie banner for Runlight.** It sets no cookies and stores nothing personal. If the site already has a consent manager, Runlight does not need to wait for consent; say so, but leave the existing banner alone.
+- **Do not add a cookie banner for Runlight.** It sets no cookies and doesn't store IP addresses or user agents. If the site already has a consent manager, leave it alone. Runlight is normally run without waiting for consent, but whether a site needs a banner depends on its other tools and where it operates; that's the owner's call, so offer the `privacy-review` skill (analytics plugin) instead of a legal conclusion.
 
 ## 4. Verify (required)
 
 1. Start the app (or use the deployed URL if the user prefers).
-2. Load a page in a real browser or with a fetch that executes the script. A plain `curl` of the HTML does not run JavaScript and will not record a visit.
+2. Load a page in a real browser. A plain `curl` of the HTML doesn't run JavaScript, and automated browsers (Playwright, Puppeteer, Selenium) are dropped as bots, so neither records a visit. Locally, a brand-new site accepts hits from `localhost` and `.local`/`.test` names only until its first visit; after that, verify on a URL whose host is in `hostnames` (or leave `hostnames` empty while testing).
 3. Confirm the script loads: `GET /runlight/s.js` returns 200 with JavaScript.
 4. Confirm the visit landed, in order of preference:
    - Runlight MCP connected → call `get_realtime` for the site and look for the page you just loaded.
    - Otherwise → `curl -H "Authorization: Bearer $RUNLIGHT_TOKEN" "<origin>/runlight/api/realtime"`.
    - Otherwise → open `/runlight/?token=<RUNLIGHT_TOKEN>` and look at the live count.
-5. If nothing shows: check the hostname matches `hostnames` (an empty list matches any host; a set list ignores `localhost` unless it's included), the browser isn't flagged with `?runlight=ignore`, an ad blocker isn't involved, and the routes answer POST.
+5. If nothing shows: check the hostname matches `hostnames` (an empty list matches any host; a set list ignores `localhost` unless it's included, apart from a new site's first local hits), the browser isn't automated or flagged with `?runlight=ignore`, an ad blocker isn't involved, and the routes answer POST.
 
 Do not mark the install done until step 4 shows a hit, or you've told the user exactly why you couldn't verify it.
 

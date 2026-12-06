@@ -19,7 +19,7 @@ Ask before designing:
 ## 3. Size it
 
 ```bash
-python scripts/ab_test.py size --baseline 0.04 --mde 0.20 --daily-visitors 600
+python3 scripts/ab_test.py size --baseline 0.04 --mde 0.20 --daily-visitors 600
 ```
 - `--baseline`: current rate of the primary metric for the tested audience (pull it from analytics for the last 4 weeks).
 - `--mde`: smallest *relative* lift worth detecting. Be realistic: 10-30% for meaningful page changes; under 10% needs big traffic.
@@ -30,10 +30,10 @@ python scripts/ab_test.py size --baseline 0.04 --mde 0.20 --daily-visitors 600
 - **Assignment** happens in the app or at the edge, not in the analytics tool: a random, sticky split (hash of a first-party ID or session; a server-set cookie or local storage where consent rules allow). Log assignment server-side if possible.
 - Cookieless analytics (Runlight, Plausible, Fathom) don't keep persistent user IDs, so they count **visits/visitors per period**, not users across days. That's fine for most landing/pricing tests; for multi-day journeys, read conversions from your own database by assigned variant.
 - **Tracking with Runlight** (works the same way in most event-based tools):
-  - On exposure: `runlight("Experiment Viewed", { experiment: "pricing-headline", variant: "b" })`
+  - On exposure: `runlight("Experiment viewed", { experiment: "pricing-headline", variant: "b" })`
   - On conversion: include the variant: `runlight("Signup", { experiment: "pricing-headline", variant: "b" })`
-  - Read counts with the MCP `get_event_properties` (event `Experiment Viewed`, then `Signup`, key `variant`; each call takes one event, and conversions per variant ÷ exposures per variant gives the rates) for the test dates, or `GET /runlight/api/event-props?event=Signup&key=variant&from=…&to=…` with a read token (`limit` up to 1000).
-  - Alternative: give each variant its own URL (`/pricing` vs `/pricing-b`) and use page filters, at the cost of a redirect.
+  - Check the split with the MCP `get_event_properties` (event `Experiment viewed`, then `Signup`, key `variant`) for the test dates, or `GET /runlight/api/event-props?event=Signup&key=variant&from=…&to=…` with a read token (`limit` up to 1000).
+  - **Count people, not events, for the readout.** Event counts include repeat views and repeat conversions, and the z-test assumes one trial per person, so exposures ÷ conversion events overstates certainty. Two clean options: give each variant its own URL (`/pricing` vs `/pricing-b`, at the cost of a redirect) and read visitors and converted visitors with `get_stats` and `list_goals` filtered `page:is:<variant URL>`; or log assignment and conversion per user in your own database.
 - QA both variants on desktop and mobile before starting; confirm events fire per variant.
 
 ## 5. While it runs
@@ -44,7 +44,7 @@ python scripts/ab_test.py size --baseline 0.04 --mde 0.20 --daily-visitors 600
 ## 6. Read out
 
 ```bash
-python scripts/ab_test.py readout --a-visitors 5120 --a-conversions 205 --b-visitors 5088 --b-conversions 251
+python3 scripts/ab_test.py readout --a-visitors 5120 --a-conversions 205 --b-visitors 5088 --b-conversions 251
 ```
 Report the absolute and relative difference with the confidence interval, not just the p-value. "Not significant" means "can't tell at this size", not "no effect"; the CI shows the plausible range. Check guardrails and the main segments (device, top channel) for direction, without fishing for a winner inside subgroups.
 

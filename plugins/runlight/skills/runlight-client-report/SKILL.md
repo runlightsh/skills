@@ -21,14 +21,14 @@ The client wants three things: **is it working, what did you do, what's next.** 
 - `get_event_properties` for `404`, key `path`: broken links to mention if the agency fixed or will fix them.
 
 ## Translate, don't dump
-- Visitors → "people who visited". Visits → "visits". Conversion rate → "X out of every 100 visitors got in touch".
+- Lead with "visits". Runlight counts a visitor once per day, so over a month someone who came back on 5 days counts 5 times: never call the monthly visitor number "people" or "unique visitors". Conversion rate → "X out of every 100 visitors got in touch".
 - Lead with outcomes (enquiries, sales), then the traffic that produced them.
 - Attribute wins honestly: "after the new service pages launched on the 8th, enquiries from Google rose 35%" only if the timing and channel line up. Otherwise "coincided with".
 - Bad months happen. Say it plainly, give the likely reason, and say what you're doing about it. Clients trust agencies that report bad news first.
 - Apply the noise thresholds. Small sites will bounce around; "about the same as last month" is a fine sentence.
 
 ## Output
-A report the agency can paste into an email or a doc. Offer it as a doc artifact the client can open.
+A report the agency can paste into an email or a doc. Offer it as a shareable doc if the environment supports one.
 
 ```
 # <Client> website report · <Month YYYY>
@@ -39,7 +39,7 @@ A report the agency can paste into an email or a doc. Offer it as a doc artifact
 | | <Month> | <Prev month> | Change |
 |---|---|---|---|
 | Enquiries / sales / signups | | | |
-| People who visited | | | |
+| Visits | | | |
 | Where they came from (top 3) | | | |
 
 ## What worked

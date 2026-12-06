@@ -14,9 +14,9 @@ Find the leak, size it, prescribe one fix at a time. Read `references/runlight-m
 
 ## 1. Where does it convert, and where doesn't it?
 - `get_goal` with the primary goal's `goal_id` (from `list_goals`) → conversions by **channel**, **source**, and **page**.
-- For each major channel, read its rate directly: `list_goals` filtered by `channel:is:<X>` (rate is 0-1, conversions ÷ the filtered visitors). Rank channels by rate and by absolute conversions. A channel with lots of traffic and a low rate is the biggest pool of upside.
+- For each major channel, read its rate directly: `list_goals` filtered by `channel:is:<X>` (rate is 0-1: the share of the filtered visitors who converted at least once). Rank channels by rate and by absolute conversions. A channel with lots of traffic and a low rate is the biggest pool of upside.
 - Same for top entry pages (`get_breakdown` → `entry`, then `list_goals` filtered by `entry:is:<page>`).
-- Device split: `get_breakdown` → `device`, then goals filtered by `device:is:Mobile` vs `Desktop`. A large mobile gap is a classic, fixable leak.
+- Device split: `get_breakdown` → `device`, then goals filtered by `device:is:<value>` for each, using the exact values the breakdown returns (e.g. mobile vs. desktop). A large mobile gap is a classic, fixable leak.
 
 ## 2. Where does the path break?
 - `list_funnels` → if a funnel exists, find the step with the biggest absolute and relative drop.

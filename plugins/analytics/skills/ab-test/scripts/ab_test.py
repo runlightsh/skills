@@ -29,6 +29,19 @@ def sample_size_per_variant(p1, mde_rel, alpha, power):
     return math.ceil(num / (p2 - p1) ** 2), p2
 
 
+def check_ranges(a):
+    for name in ("alpha", "power"):
+        value = getattr(a, name, None)
+        if value is not None and not 0 < value < 1:
+            sys.exit(f"error: --{name} must be between 0 and 1, like 0.05")
+    if getattr(a, "traffic_share", None) is not None and not 0 < a.traffic_share <= 1:
+        sys.exit("error: --traffic-share must be above 0 and at most 1")
+    if getattr(a, "daily_visitors", None) is not None and a.daily_visitors <= 0:
+        sys.exit("error: --daily-visitors must be above 0")
+    if getattr(a, "variants", None) is not None and a.variants < 2:
+        sys.exit("error: --variants must be at least 2")
+
+
 def cmd_size(a):
     try:
         n, p2 = sample_size_per_variant(a.baseline, a.mde, a.alpha, a.power)
@@ -69,13 +82,17 @@ def cmd_readout(a):
     print(f"B: {a.b_conversions:,}/{a.b_visitors:,} = {p_b:.2%}")
     print(f"Absolute difference: {diff:+.2%} ({(1 - a.alpha):.0%} CI {lo:+.2%} to {hi:+.2%})")
     if p_a > 0:
-        print(f"Relative lift: {lift:+.1%} (CI {lo / p_a:+.1%} to {hi / p_a:+.1%})")
+        print(f"Relative lift: {lift:+.1%} (approx. CI {lo / p_a:+.1%} to {hi / p_a:+.1%})")
     print(f"z = {z:.2f}, p = {p_value:.4f}")
     if min(a.a_conversions, a.b_conversions) < 30:
         print("CAUTION: fewer than 30 conversions in a variant; the normal approximation is shaky.")
-    ratio = a.a_visitors / a.b_visitors
-    if abs(ratio - 1) > 0.05:
-        print(f"CHECK: visitor split is {ratio:.2f}:1. If you intended 50/50, investigate a sample ratio mismatch before trusting the result.")
+    # Sample ratio mismatch: a chi-square test against the intended 50/50 split, flagged at p < 0.001.
+    expected = (a.a_visitors + a.b_visitors) / 2
+    chi2 = ((a.a_visitors - expected) ** 2 + (a.b_visitors - expected) ** 2) / expected
+    srm_p = 2 * (1 - N.cdf(math.sqrt(chi2)))
+    if srm_p < 0.001:
+        print(f"CHECK: visitor split is {a.a_visitors / a.b_visitors:.3f}:1 (sample ratio mismatch p = {srm_p:.1e}). "
+              "If you intended 50/50, assignment or tracking is broken; fix it before trusting the result.")
     if p_value < a.alpha:
         verdict = "B wins" if diff > 0 else "A wins (B is worse)"
         print(f"Verdict: statistically significant at alpha={a.alpha}. {verdict}.")
@@ -103,6 +120,7 @@ def main():
     r.add_argument("--alpha", type=float, default=0.05)
     r.set_defaults(fn=cmd_readout)
     a = ap.parse_args()
+    check_ranges(a)
     a.fn(a)
 
 

@@ -7,7 +7,7 @@ description: Report how AI assistants interact with a site using Runlight, cover
 
 AI shows up in two separate ways. Keep them separate in every sentence you write:
 
-1. **AI agents**: software fetching pages: live fetchers acting for a person right now (ChatGPT-User, Claude-User, Perplexity-User, MistralAI-User, Meta's fetcher) and crawlers gathering ahead of time (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Amazonbot, CCBot…). These are **never** in visitor numbers.
+1. **AI agents**: software fetching pages: live fetchers acting for a person right now (ChatGPT-User, Claude-User, Perplexity-User, MistralAI-User, Meta's fetcher) and crawlers gathering ahead of time (GPTBot, ClaudeBot, Claude-SearchBot, PerplexityBot, OAI-SearchBot, Amazonbot, CCBot…). These are **never** in visitor numbers.
 2. **AI referrals**: real people who clicked a link in an AI answer (ChatGPT, Claude, Perplexity, Gemini, Copilot, Meta AI, Grok, DeepSeek, Mistral, You.com, Phind). These **are** visitors, in the `AI` channel.
 
 Read `references/runlight-mcp.md` and `references/analysis-rules.md` first.
@@ -30,11 +30,12 @@ The tracking script alone can't see agents, because most agents don't run JavaSc
 - AI share of total visitors = AI visitors ÷ all visitors.
 
 ## 3. Connect the two
-The interesting insight lives in the overlap:
-- **Fetched and cited:** pages with live-fetcher hits *and* AI referrals: your AI-visible content. Protect and update it.
-- **Fetched, not clicked:** many live fetches, few referrals: the AI reads it but answers without sending the click (common for facts, definitions, prices). Consider adding something the answer can't fully replace (a tool, a calculator, a template, original data).
-- **Crawled, never fetched live:** indexed but not used in answers yet.
+The interesting insight lives in the overlap. Join `ai_page` (fetches per page, all agents combined) with `entry` filtered `channel:is:AI` (referrals per page):
+- **Fetched and visited:** pages agents fetch that also get AI referrals: your AI-visible content. Protect and update it.
+- **Fetched, not clicked:** many fetches, few referrals: the AI reads it but answers without sending the click (common for facts, definitions, prices). Consider adding something the answer can't fully replace (a tool, a calculator, a template, original data).
 - **Referrals with no agent data:** usually means agent observation isn't installed.
+
+Per page, the MCP can't tell live fetchers from crawlers. If the user needs that split (e.g. "crawled but never fetched live"), point them to the dashboard's AI agents box; don't estimate it.
 
 Be careful with claims: a recorded fetch does **not** prove an answer cited the page or that it was used for training. Say "fetched", not "cited", unless there's a matching referral.
 
@@ -43,7 +44,7 @@ Be careful with claims: a recorded fetch does **not** prove an answer cited the 
 ```
 **AI visibility · <site> · last <period>**
 
-**Headline:** <e.g. "AI assistants sent 3.1% of visitors (+40%), converting at 2× organic search. ChatGPT-User fetched /pricing 212 times.">
+**Headline:** <e.g. "AI assistants sent 3.1% of visitors (+40%), converting at 2× organic search. ChatGPT-User made 212 live fetches; /pricing is the most-fetched page.">
 
 **Real visitors from AI**
 | Assistant | Visitors (Δ) | Conversion rate | Top landing page |
@@ -54,11 +55,11 @@ Be careful with claims: a recorded fetch does **not** prove an answer cited the 
 |---|---|---|---|---|
 
 **Your AI-visible pages**
-| Page | Live fetches | AI referrals | Verdict |
+| Page | Agent fetches (all agents) | AI referrals | Verdict |
 |---|---|---|---|
 
 **Do next**
 1. …
 ```
 
-If the user asks "should I block crawlers?", lay out the trade-off neutrally (training/indexing use vs. being cited and receiving referrals), show their own numbers for each agent, and note that live fetchers and crawlers are usually controlled separately in robots.txt by user-agent. Don't make the call for them.
+If the user asks "should I block crawlers?", lay out the trade-off neutrally (training/indexing use vs. being cited and receiving referrals), show their own numbers for each agent, and note that crawlers are controlled separately in robots.txt by user-agent. Some operators say their user-initiated fetchers (ChatGPT-User, Perplexity-User) may not follow robots.txt because a person asked for the page, so blocking those reliably takes a server or CDN rule. Don't make the call for them.

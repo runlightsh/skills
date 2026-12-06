@@ -36,7 +36,7 @@ Apply the noise thresholds:
 | 500-5,000 | ≥ 15% and ≥ 75 absolute |
 | > 5,000 | ≥ 8% and ≥ 250 absolute |
 
-For conversion rates, compute a two-proportion z-test if both windows have ≥ 30 conversions (the `ab-test` skill's script does this: `python scripts/ab_test.py readout --a-visitors … --a-conversions … --b-visitors … --b-conversions …`). Treat it as a rough guide; before/after isn't randomized.
+For conversion rates, compute a two-proportion z-test if both windows have ≥ 30 conversions (if the `ab-test` skill is installed, its `ab_test.py readout` does this: `--a-visitors … --a-conversions … --b-visitors … --b-conversions …`). Treat it as a rough guide; before/after isn't randomized.
 
 ## 4. Verdict
 One of:

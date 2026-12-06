@@ -1,6 +1,6 @@
 ---
 name: newsletter-loop
-description: Connect email newsletter stats (Kit/ConvertKit, Beehiiv, Buttondown, Mailchimp, Ghost, Substack exports) with website analytics to follow the whole loop (send, open, click, visit, convert, and new subscribers from the site) and find which issues, links, and signup forms actually grow the business. Use for "which newsletter issue drove signups", "newsletter analytics", "is my newsletter worth it", "where do my subscribers come from", "best performing issues", or newsletter growth reviews.
+description: Connect email newsletter stats (Kit/ConvertKit, Beehiiv, Buttondown, Mailchimp, Ghost, Substack exports) with website analytics to follow the whole loop (send, open, click, visit, convert, and new subscribers from the site) and find which issues, links, and signup forms actually grow the business. Use for "which newsletter issue drove signups", "newsletter analytics", "is my newsletter worth it", "where do my subscribers come from", "best performing issues", or newsletter growth reviews. For one send's results from Runlight alone, runlight-campaign-report is quicker.
 ---
 
 # Newsletter loop
@@ -21,7 +21,7 @@ Measure each arrow you have data for. Name the arrows you can't measure.
 ## 2. Outbound: what each issue drove
 Per issue (last 10-20 sends):
 | Issue | Sent | Click rate | Clicks | Site visits | Visit/click | Conversions | Unsubs |
-- Visits ÷ clicks below ~60% → link mismatch, bot clicks from security scanners, or untagged links.
+- Visits ÷ clicks below ~70% → link mismatch, bot clicks from security scanners, or untagged links.
 - Rank issues by **conversions**, then visits; compare with open rate to show opens don't predict outcomes.
 - Per link (`utm_content`): which placement wins (top link, inline, P.S., buttons vs. text).
 - Topic patterns across the best issues.

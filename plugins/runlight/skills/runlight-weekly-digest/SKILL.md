@@ -10,7 +10,7 @@ Runlight already emails the numbers. This skill adds the part an email can't: **
 Read `references/runlight-mcp.md` for tool names, periods, and filters, and `references/analysis-rules.md` for noise thresholds. Follow both.
 
 ## Defaults
-- Period: last 7 full days (yesterday back), compared with the 7 days before. If the user says "month", use `last_month` vs. the month before. If they say "this week", say it's partial.
+- Period: the last 7 full days, passed as `from`/`to` (7 days ago through yesterday), compared with the 7 days before. Don't use `period: 7d`: it ends today and includes a partial day. If the user says "month", use `last_month` vs. the month before. If they say "this week", say it's partial.
 - One site. If `list_sites` returns several and the user didn't name one, ask, or offer a one-line-per-site roll-up.
 
 ## Data pass (in this order)

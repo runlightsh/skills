@@ -24,7 +24,7 @@ Write the inventory as a table: provider, where loaded, which pages, events sent
 |---|---|
 | **Double counting** | Same provider loaded twice (layout + GTM, or legacy UA + GA4 both firing pageviews). SPA router *and* manual pageview calls. |
 | **Missing SPA pageviews** | Client-side routing with a script that only fires on full loads. |
-| **Coverage gaps** | Script absent from some layouts (auth pages, checkout, error pages, emails' landing pages, subdomains, docs site). |
+| **Coverage gaps** | Script absent from some layouts (auth pages, checkout, error pages, email landing pages, subdomains, docs site). |
 | **Events on intent, not outcome** | "Purchase"/"Signup" fired on button click before the request succeeds. |
 | **Dead events** | Event names in code that no dashboard, goal, or report uses, or goals that reference events no longer sent. |
 | **Naming drift** | `sign_up`, `Signup`, `signup_completed` for one action. |

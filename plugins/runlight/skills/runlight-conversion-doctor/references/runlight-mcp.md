@@ -9,7 +9,7 @@ Shared range inputs: `site` (id from `list_sites`; defaults to the first site), 
 | Tool | Returns | Extra inputs | Compare? |
 |---|---|---|---|
 | `list_sites` | id, name, hostnames, timezone, last visit | none | n/a |
-| `get_stats` | visitors, visits, pageviews, views per visit, bounce rate (0-1), visit duration (ms), plus `previous` | `compare`, `compare_from`, `compare_to` | ✅ |
+| `get_stats` | visitors, visits, pageviews, views per visit, bounce rate (0-1), visit duration (ms), plus `previous` | `compare` (`previous` by default, `year`, `custom`, `off`), `compare_from`, `compare_to` | ✅ |
 | `get_timeseries` | the same numbers per hour/day/week/month, comparison points lined up by position | `interval`, compare inputs | ✅ |
 | `get_breakdown` | rows for one dimension, most visitors first | `dimension` (required), `limit` (1-100, default 10), `page` | ❌ |
 | `list_goals` | every goal: id, conversions, converted visitors, rate (0-1), revenue, plus `previous` | compare inputs | ✅ |
@@ -29,7 +29,7 @@ Shared range inputs: `site` (id from `list_sites`; defaults to the first site), 
 `value`, `visitors`, and depending on the dimension: `visits`, `pageviews`, `events`, `bounceRate` (0-1), `visitDuration` (ms, visit dimensions), `timeOnPage` (ms, mean engaged time per pageview, for `page`), `scrollDepth` (mean %, for `page`), `fetches` and `claimed` (AI agents). Entry/exit rows sort by visits.
 
 ## Periods
-`today`, `yesterday`, `7d`, `30d` (default), `90d`, `month` (so far), `last_month`, `year` (so far), `12mo`, `all`, or `from`/`to` (YYYY-MM-DD, inclusive). Dates are in the site's timezone.
+`today`, `yesterday`, `7d`, `30d` (default), `90d`, `month` (so far), `last_month`, `year` (so far), `12mo`, `all`, or `from`/`to` (YYYY-MM-DD, inclusive). Dates are in the site's timezone. `7d`, `30d`, and `90d` end **today**, so they include a partial day; for full days, pass `from`/`to` ending yesterday.
 
 ## Filters
 `dimension:op:value`, op = `is`, `not`, or `contains`; up to six. Examples: `channel:is:Organic Search`, `page:contains:/blog`, `entry:is:/pricing`, `utm_campaign:is:launch`, `source:not:Hacker News`.
@@ -57,9 +57,10 @@ Filterable: every dimension below except `ai_agent` and `ai_page`. `page`, `host
 ## Facts that change interpretation
 - **Visitors are counted per day.** A visitor is a SHA-256 of a daily salt, the site, IP, and user agent; the salt rotates at the site's midnight. Over a multi-day range, someone who visits on 5 days counts 5 times. Never call them "unique users" or do cross-day user analysis.
 - No cookies; IPs and user agents are used then dropped. Query strings are dropped except UTM tags; fragments only kept with `data-hash`. Paths, titles, and event properties are stored as sent, so personal data in them is stored too.
-- Known bots and automated browsers are excluded. AI agent fetches never count as visitors or pageviews; people who click through from an AI answer are visitors in the `AI` channel.
+- A site's `hostnames` decide which visits count: an empty list accepts any host; a set list accepts only those hosts, except that a site with no visits yet accepts its first hits from `localhost`, `127.0.0.1`, or `.local`/`.test` names (then ignores them).
+- Known bots and automated browsers (Playwright, Puppeteer, Selenium) are excluded. AI agent fetches never count as visitors or pageviews; people who click through from an AI answer are visitors in the `AI` channel.
 - Goals and funnels are computed at read time: a new page or event goal counts the past. Click goals count only from when they were added.
-- Conversion rate = share of the period's visitors who converted at least once.
+- Conversion rate = share of the period's visitors who converted at least once (converted visitors ÷ visitors, not conversions ÷ visitors).
 - Revenue in different currencies is shown side by side, never converted.
 - Short link clicks are recorded separately from visitors and pageviews.
 - Runlight has **no built-in traffic alerts**. Email reports are weekly (Monday 8am) or monthly (1st, 8am), site timezone.
